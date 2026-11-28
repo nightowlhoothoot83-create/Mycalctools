@@ -23,9 +23,9 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Bill Amount ($)</label><input type="number" id="tipBill" placeholder="85.50" step="0.01"></div>
-  <div class="field"><label>Tip Percentage (%)</label><input type="number" id="tipPct" placeholder="15" min="0" max="100"></div>
-  <div class="field"><label>Number of People</label><input type="number" id="tipPpl" value="2" min="1" max="100"></div>
+<div class="field"><label for="tipBill">Bill Amount ($)</label><input type="number" id="tipBill" placeholder="85.50" step="0.01"></div>
+  <div class="field"><label for="tipPct">Tip Percentage (%)</label><input type="number" id="tipPct" placeholder="15" min="0" max="100"></div>
+  <div class="field"><label for="tipPpl">Number of People</label><input type="number" id="tipPpl" value="2" min="1" max="100"></div>
   <div class="toggle-row">
     <button class="toggle-btn" onclick="document.getElementById('tipPct').value=10">10%</button>
     <button class="toggle-btn active" onclick="document.getElementById('tipPct').value=15">15%</button>
@@ -45,31 +45,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate tip and split the bill between any group size with custom tip percentage. This tool is designed to give you a quick, clear answer without any sign-up or extra steps involved.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter the dates, amounts or details the calculator asks for.</li>
-      <li>Pick the option that matches your specific situation.</li>
-      <li>Calculate to see your result laid out clearly.</li>
-      <li>Adjust and recalculate to compare a few different options.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning ahead for an upcoming date or milestone.</li>
-      <li>Working out timing for a trip, event or project.</li>
-      <li>Comparing a couple of options before deciding.</li>
-      <li>Getting a quick answer without digging out a spreadsheet.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a><a href="/percentage-calculator" class="related-card">📊 Percentage</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the bill total, choose or enter the tip percentage and number of people, then calculate the tip, final bill and per-person share.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Splitting a restaurant bill evenly across a group.</li><li>Comparing several tip percentages quickly.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Tipping customs vary by country and venue.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: split a restaurant bill</h2><p>For a $120 bill, a 10% tip is $12. The final amount is $132; split between four people it is $33 each. This assumes equal shares. If diners ordered different amounts or some items already include a service charge, agree the split before using a single percentage.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a><a href="/percentage-calculator" class="related-card">📊 Percentage</a></div></div>
 
 <div class="faq-section">
   <h2>About the Tip Calculator</h2>

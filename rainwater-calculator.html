@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Roof Catchment Area (m²)</label><input type="number" id="rwArea" placeholder="150"></div>
-  <div class="field"><label>State</label>
+<div class="field"><label for="rwArea">Roof Catchment Area (m²)</label><input type="number" id="rwArea" placeholder="150"></div>
+  <div class="field"><label for="rwState">State</label>
     <select id="rwState">
       <option value="1200">QLD — Brisbane (1,200mm/yr)</option>
       <option value="1213">NSW — Sydney (1,213mm/yr)</option>
@@ -36,8 +36,8 @@
       <option value="616">ACT — Canberra (616mm/yr)</option>
     </select>
   </div>
-  <div class="field"><label>Tank Size (litres)</label><input type="number" id="rwTank" placeholder="5000"></div>
-  <div class="field"><label>Daily Household Use (litres)</label><input type="number" id="rwUse" placeholder="300"></div>
+  <div class="field"><label for="rwTank">Tank Size (litres)</label><input type="number" id="rwTank" placeholder="5000"></div>
+  <div class="field"><label for="rwUse">Daily Household Use (litres)</label><input type="number" id="rwUse" placeholder="300"></div>
   <button class="btn-calc" onclick="calcRW()">Calculate</button>
 <div class="result-box eco" id="rwR">
     <div class="result-value eco" id="rwRVal"></div>
@@ -51,31 +51,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate annual rainfall collection and tank sizing for Australian homes using BOM state averages. This tool gives a general estimate based on standard assumptions — actual results will vary depending on your specific site, equipment and conditions.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your property or system details into the fields.</li>
-      <li>Adjust the inputs to match your location and setup.</li>
-      <li>Calculate to see your estimated result.</li>
-      <li>Try different figures to plan for different scenarios or upgrades.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning a new install or system before committing to it.</li>
-      <li>Estimating running costs or yield before you invest.</li>
-      <li>Comparing a couple of setup sizes or configurations.</li>
-      <li>Getting a rough figure to take to a supplier or installer.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a><a href="/food-forest-calculator" class="related-card">🌳 Food Forest</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter connected roof area in square metres, choose the state rainfall assumption, then enter tank capacity and household litres used each day. Compare annual capture with storage and demand; this is not a daily rainfall simulation.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Estimating annual rainwater capture from a shed or house roof.</li><li>Comparing how a larger roof changes potential collection.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>First-flush diversion, gutter losses, overflow and roof wetting reduce usable collection.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: annual capture is not drought storage</h2><p>The collection formula is roof area × the selected annual rainfall assumption × 0.85. A 100 m² roof with a 1,000 mm assumption would yield 85,000 L a year in this model. Independently, a full 5,000 L tank supplying 250 L a day gives 20 days without further rain. Annual capture cannot tell you whether the tank stays full through a dry month; this model does not simulate rainfall timing or overflow.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a><a href="/food-forest-calculator" class="related-card">🌳 Food Forest</a></div></div>
 </div></div>
 <script>function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function calcRW(){

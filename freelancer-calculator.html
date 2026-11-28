@@ -23,11 +23,11 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Desired Annual Income ($)</label><input type="number" id="frInc" placeholder="80000"></div>
-  <div class="field"><label>Billable Hours per Week</label><input type="number" id="frHrs" placeholder="30" min="1" max="60"></div>
-  <div class="field"><label>Weeks Holiday per Year</label><input type="number" id="frHol" placeholder="4" min="0" max="26"></div>
-  <div class="field"><label>Annual Business Expenses ($)</label><input type="number" id="frExp" placeholder="5000"></div>
-  <div class="field"><label>Super allowance (%)</label><input type="number" id="frSup" value="12" step="0.5" min="0"></div>
+<div class="field"><label for="frInc">Desired Annual Income ($)</label><input type="number" id="frInc" placeholder="80000"></div>
+  <div class="field"><label for="frHrs">Billable Hours per Week</label><input type="number" id="frHrs" placeholder="30" min="1" max="60"></div>
+  <div class="field"><label for="frHol">Weeks Holiday per Year</label><input type="number" id="frHol" placeholder="4" min="0" max="26"></div>
+  <div class="field"><label for="frExp">Annual Business Expenses ($)</label><input type="number" id="frExp" placeholder="5000"></div>
+  <div class="field"><label for="frSup">Super allowance (%)</label><input type="number" id="frSup" value="12" step="0.5" min="0"></div>
   <button class="btn-calc" onclick="calcFR()">Calculate Rate</button>
 <div class="result-box business" id="frR">
     <div class="result-value business" id="frRVal"></div>
@@ -41,38 +41,15 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your minimum and recommended freelance rate accounting for AU tax, super and expenses. This tool gives a general working estimate — useful for quick decisions, though it's worth double-checking exact figures for anything contractual or tax-related.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your figures — pricing, rate or platform details as relevant.</li>
-      <li>Select the option or platform that matches your setup.</li>
-      <li>Calculate to see the breakdown, including fees or margins where relevant.</li>
-      <li>Run a few scenarios to see which option works out best.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Pricing a product or service before listing it.</li>
-      <li>Working out your real take-home after fees and costs.</li>
-      <li>Comparing platforms or pricing structures side by side.</li>
-      <li>Sanity-checking numbers before a client quote or invoice.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a><a href="/freelancer-rate-calculator" class="related-card">💹 Rate Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the annual income target, expenses, holiday weeks and realistic billable hours, then calculate the minimum sustainable hourly rate.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Testing whether a current client mix can meet an annual income target.</li><li>Allowing for non-billable time when planning freelance capacity.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Freelancers need to allow for tax, leave, software, insurance and unpaid administration as well as billable hours.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: billable hours and a rate allowance</h2><p>For a $60,000 annual income target, $12,000 expenses, 30 billable hours a week, 4 weeks holiday and 10% super allowance, the model spreads $79,200 over 1,440 hours. The minimum is $55 per hour and the 20% buffer gives $66 per hour. The super allowance is applied to income plus expenses in this model. No personal income tax is calculated, so enter a before-tax target and plan tax separately.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a><a href="/freelancer-rate-calculator" class="related-card">💹 Rate Calculator</a></div></div>
 
 <div class="faq-section">
   <h2>About the Freelancer Income Calculator</h2>
-  <p>This freelancer income calculator helps Australian independent contractors estimate their annual income, tax liability, and take-home pay based on their hourly rate and projected hours worked. It is particularly useful when comparing a freelance offer to an equivalent salaried position, or when planning your finances for the financial year.</p>
+  <p>This calculator works backwards from an annual income target, expenses, a super allowance and available billable hours to estimate a before-tax hourly rate. It is particularly useful when comparing a freelance offer to an equivalent salaried position, or when planning your finances for the financial year.</p>
   <h3 style="margin-top:20px;font-size:1.05rem">How to Use It</h3>
   <ol style="padding-left:1.2em;line-height:1.9">
-    <li>Enter your hourly rate and average billable hours per week.</li>
+    <li>Enter your annual income target before personal tax and average billable hours per week.</li>
     <li>Enter your estimated annual business expenses.</li>
     <li>Choose a super allowance that reflects what you intend to contribute; 12% matches the employee SG rate from 1 July 2025 but is not automatically a sole-trader obligation.</li>
     <li>Review the minimum rate, the optional 20% contingency and the billable-hours assumption.</li>

@@ -23,11 +23,11 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Start Date</label><input type="date" id="dcDate"></div>
+<div class="field"><label for="dcDate">Start Date</label><input type="date" id="dcDate"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-    <div class="field"><label>Days</label><input type="number" id="dcDays" value="0" min="0"></div>
-    <div class="field"><label>Weeks</label><input type="number" id="dcWeeks" value="0" min="0"></div>
-    <div class="field"><label>Months</label><input type="number" id="dcMonths" value="0" min="0"></div>
+    <div class="field"><label for="dcDays">Days</label><input type="number" id="dcDays" value="0" min="0"></div>
+    <div class="field"><label for="dcWeeks">Weeks</label><input type="number" id="dcWeeks" value="0" min="0"></div>
+    <div class="field"><label for="dcMonths">Months</label><input type="number" id="dcMonths" value="0" min="0"></div>
   </div>
   <div class="toggle-row">
     <button class="toggle-btn active" id="dcAddBtn" onclick="dcOp('add')">Add</button>
@@ -50,37 +50,14 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Add or subtract days from any date. Includes working days option. This tool is designed to give you a quick, clear answer without any sign-up or extra steps involved.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter the dates, amounts or details the calculator asks for.</li>
-      <li>Pick the option that matches your specific situation.</li>
-      <li>Calculate to see your result laid out clearly.</li>
-      <li>Adjust and recalculate to compare a few different options.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning ahead for an upcoming date or milestone.</li>
-      <li>Working out timing for a trip, event or project.</li>
-      <li>Comparing a couple of options before deciding.</li>
-      <li>Getting a quick answer without digging out a spreadsheet.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/age-calculator" class="related-card">🎂 Age Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Choose whether to add, subtract or compare dates, enter the starting date and day count or second date, then calculate the resulting date or interval.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Finding a deadline a fixed number of days from today.</li><li>Working backwards from an event date to a preparation date.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Calendar-day calculations may differ from business-day or working-day rules.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: calendar days versus weekdays</h2><p>Starting on Friday 13 November 2026, adding one ordinary day gives Saturday 14 November. Adding one working day gives Monday 16 November because weekends are skipped and the start date is not counted. Public holidays are not removed. In working-day mode, weeks are converted to seven working days and months are ignored. Calendar-month mode uses JavaScript month rollover: adding one month to 31 January 2026 gives 3 March, not the last day of February.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/age-calculator" class="related-card">🎂 Age Calculator</a></div></div>
 </div></div>
 <script>var _dcOp='add';
   function dcOp(o){_dcOp=o;document.getElementById('dcAddBtn').className='toggle-btn'+(o==='add'?' active':'');document.getElementById('dcSubBtn').className='toggle-btn'+(o==='sub'?' active':'');}
-  document.addEventListener('DOMContentLoaded',function(){document.getElementById('dcDate').value=new Date().toISOString().split('T')[0];});
+  document.addEventListener('DOMContentLoaded',function(){document.getElementById('dcDate').value=(function(){var d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})();});
   function calcDC(){
-    var d=new Date(document.getElementById('dcDate').value);if(isNaN(d))return;
+    var d=new Date(document.getElementById('dcDate').value+'T00:00:00');if(isNaN(d))return;
     var days=parseInt(document.getElementById('dcDays').value)||0;
     var weeks=parseInt(document.getElementById('dcWeeks').value)||0;
     var months=parseInt(document.getElementById('dcMonths').value)||0;

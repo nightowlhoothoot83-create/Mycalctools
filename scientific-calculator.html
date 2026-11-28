@@ -59,54 +59,33 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Full scientific calculator with trig functions, logarithms, powers and calculation history. This tool gives a general working estimate — useful for quick decisions, though it's worth double-checking exact figures for anything contractual or tax-related.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your figures — pricing, rate or platform details as relevant.</li>
-      <li>Select the option or platform that matches your setup.</li>
-      <li>Calculate to see the breakdown, including fees or margins where relevant.</li>
-      <li>Run a few scenarios to see which option works out best.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Pricing a product or service before listing it.</li>
-      <li>Working out your real take-home after fees and costs.</li>
-      <li>Comparing platforms or pricing structures side by side.</li>
-      <li>Sanity-checking numbers before a client quote or invoice.</li>
-    </ul>
-  </div>
-</section>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Use the on-screen buttons to enter arithmetic, brackets, powers, square roots, base-10 logarithms and trigonometry. Close function brackets before pressing equals. Trigonometric inputs are radians.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Checking a trigonometric value during study.</li><li>Working with exponents, roots or logarithms without a handheld calculator.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Angles use radians: sin(π ÷ 2) = 1. There is no degree toggle, factorial or natural-log button. Floating-point arithmetic can introduce small rounding errors.</p></div></section>
 <div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/percentage-calculator" class="related-card">📊 Percentage Calculator</a></div></div>
 
 <div class="faq-section">
   <h2>About the Scientific Calculator</h2>
-  <p>This web-based scientific calculator provides standard arithmetic plus functions commonly needed in maths, physics, engineering, and science education — including trigonometry, logarithms, exponents, square roots, and factorials. It works entirely in your browser, no download or account required.</p>
+  <p>This web-based scientific calculator provides standard arithmetic plus functions commonly needed in maths, physics, engineering, and science education — including trigonometry in radians, base-10 logarithms, powers and square roots. It works entirely in your browser, no download or account required.</p>
   <h3 style="margin-top:20px;font-size:1.05rem">How to Use It</h3>
   <ol style="padding-left:1.2em;line-height:1.9">
     <li>Use the number pad and operators for basic arithmetic — add, subtract, multiply, divide.</li>
-    <li>For scientific functions, use the function buttons: sin, cos, tan for trigonometry; log for base-10 logarithm; ln for natural logarithm; √ for square root; x² for squaring a number.</li>
-    <li>Trig functions use degrees by default — check the DEG/RAD toggle if you need radian mode.</li>
-    <li>Press = or Enter to calculate. Use C to clear and AC to reset entirely.</li>
+    <li>For scientific functions, use the function buttons: sin, cos and tan for trigonometry; log for base-10 logarithm; √ for square root; and xⁿ for powers. Close the bracket added by a function button.</li>
+    <li>Trig functions use radians. To calculate the sine of 90 degrees, enter sin(π/2), which returns 1. There is no DEG/RAD toggle.</li>
+    <li>Press = to calculate. Use C to clear the current expression. The latest calculations appear in the history underneath.</li>
   </ol>
   <h3 style="margin-top:20px;font-size:1.05rem">Common Uses</h3>
   <p>Scientific calculators are essential tools for students studying HSC or VCE maths, physics, and chemistry. They are also useful for tradespeople calculating angles and gradients, engineers working with trigonometry and exponentials, and anyone working through complex financial or statistical calculations. Understanding when to use sin vs tan (for right-angle triangle problems), or log vs ln (base-10 vs natural log for different formula contexts), is foundational maths knowledge that this tool assumes — but a quick reference search will clarify any of these functions in context.</p>
   <div class="faq-item" style="margin-top:20px"><button class="faq-question">What is the difference between log and ln? <span class="faq-chevron">&#9660;</span></button>
-  <div class="faq-answer"><p>log (or log₁₀) is the base-10 logarithm — it asks "10 to what power equals this number?" ln is the natural logarithm with base e (≈2.71828). ln is used extensively in calculus, exponential growth/decay formulas, and statistics. log is more common in chemistry (pH scale) and acoustics (decibels).</p></div></div>
+  <div class="faq-answer"><p>log (or log₁₀) is the base-10 logarithm — it asks "10 to what power equals this number?" ln is the natural logarithm with base e (≈2.71828). The natural logarithm is used extensively in calculus, exponential growth/decay formulas, and statistics. log is more common in chemistry (pH scale) and acoustics (decibels).</p></div></div>
+<h3>Worked examples</h3><p>Enter 2 + 3 × 4 to get 14: multiplication takes precedence over addition. Enter (2 + 3) × 4 to get 20. Enter log(1000) to get 3, or 2 xⁿ 3 to get 8. Square roots of negative numbers and division by zero show Error because this tool returns finite real numbers only.</p>
 </div>
 </div></div>
+<script src="/scientific-expression.js"></script>
 <script>var sciExpr='';var sciHistory=[];
   function si(v){sciExpr+=v;document.getElementById('sciDisp').textContent=sciExpr;}
   function sciClear(){sciExpr='';document.getElementById('sciDisp').textContent='0';}
   function sciCalc(){
     try{
-      var result=Function('return '+sciExpr)();
+      var result=evaluateScientificExpression(sciExpr);
       sciHistory.unshift(sciExpr+' = '+result);
       if(sciHistory.length>8)sciHistory.pop();
       document.getElementById('sciDisp').textContent=result;

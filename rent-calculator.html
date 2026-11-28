@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Weekly Income ($)</label><input type="number" id="rentInc" placeholder="1200"></div>
-  <div class="field"><label>Weekly Rent ($)</label><input type="number" id="rentAmt" placeholder="450"></div>
+<div class="field"><label for="rentInc">Weekly Income ($)</label><input type="number" id="rentInc" placeholder="1200"></div>
+  <div class="field"><label for="rentAmt">Weekly Rent ($)</label><input type="number" id="rentAmt" placeholder="450"></div>
   <button class="btn-calc" onclick="calcRent()">Check Affordability</button>
 <div class="result-box finance" id="rentR">
     <div class="result-value finance" id="rentRVal"></div>
@@ -38,8 +38,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Rent budget guidance"><div class="tool-info-panel"><h2>Convert the advertised frequency carefully</h2><p>Weekly rent multiplied by four is not an exact calendar month. Use 52 weeks divided by 12 when comparing weekly rent with a monthly household budget.</p></div><div class="tool-info-panel"><h2>Add the costs around the rent</h2><p>Utilities, internet, transport, insurance, moving expenses and the bond can change affordability even when the rent itself fits the target percentage.</p></div><div class="tool-info-panel"><h2>A percentage is only a warning light</h2><p>A rent-to-income ratio does not know household size, debt, disability costs or regional transport needs. Use the cash left after essentials as the more practical check.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/cost-of-living-calculator" class="related-card">🛒 Cost of Living</a><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Rent budget guidance"><div class="tool-info-panel"><h2>Convert the advertised frequency carefully</h2><p>Weekly rent multiplied by four is not an exact calendar month. Use 52 weeks divided by 12 when comparing weekly rent with a monthly household budget.</p></div><div class="tool-info-panel"><h2>Add the costs around the rent</h2><p>Utilities, internet, transport, insurance, moving expenses and the bond can change affordability even when the rent itself fits the target percentage.</p></div><div class="tool-info-panel"><h2>A percentage is only a warning light</h2><p>A rent-to-income ratio does not know household size, debt, disability costs or regional transport needs. Use the cash left after essentials as the more practical check.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: compare rent with a weekly income</h2><p>With $1,200 weekly income and $450 weekly rent, the ratio is 37.5% and $750 remains before all other spending. The 30% guide is $360 a week. Monthly rent is $450 × 52 ÷ 12 = $1,950, not $1,800. A ratio alone does not establish affordability: use the same income basis consistently and check the money left after food, transport, debts and health costs.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/cost-of-living-calculator" class="related-card">🛒 Cost of Living</a><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a></div></div>
 
 <div class="faq-section">
   <h2>About the Rent Affordability Calculator</h2>
@@ -61,6 +61,7 @@
   function calcRent(){
     var inc=parseFloat(document.getElementById('rentInc').value)||0;
     var rent=parseFloat(document.getElementById('rentAmt').value)||0;
+    if(!Number.isFinite(inc)||inc<=0||!Number.isFinite(rent)||rent<0){document.getElementById('rentR').className='result-box finance visible';document.getElementById('rentRVal').textContent='Check inputs';document.getElementById('rentRLbl').textContent='Enter positive weekly income and non-negative weekly rent.';document.getElementById('rentRGrid').textContent='';return;}
     var ratio=rent/inc*100;
     var stress=ratio>30;
     var safe=inc*0.3;
@@ -69,8 +70,8 @@
     document.getElementById('rentRLbl').textContent='of income on rent';
     document.getElementById('rentRGrid').innerHTML=
       '<div class="result-item"><div class="result-item-label">Rent/Income Ratio</div><div class="result-item-value" style="color:'+(stress?'var(--lifestyle)':'var(--health)')+'">'+ratio.toFixed(1)+'%</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Status</div><div class="result-item-value" style="color:'+(stress?'var(--lifestyle)':'var(--health)')+'">'+( stress?'⚠ Rental Stress':'✓ Affordable')+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Safe Weekly Rent</div><div class="result-item-value">$'+safe.toFixed(0)+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">Status</div><div class="result-item-value" style="color:'+(stress?'var(--lifestyle)':'var(--health)')+'">'+( stress?'Above 30% guide':'Within 30% guide')+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">30% Income Guide</div><div class="result-item-value">$'+safe.toFixed(0)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Weekly Surplus</div><div class="result-item-value">$'+fmt(inc-rent)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Monthly Rent</div><div class="result-item-value">$'+fmt(rent*52/12)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Annual Rent</div><div class="result-item-value">$'+fmt(rent*52)+'</div></div>';

@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>HECS Debt Balance ($)</label><input type="number" id="hecsDebt" placeholder="25000"></div>
-  <div class="field"><label>Annual Income ($)</label><input type="number" id="hecsInc" placeholder="65000"></div>
+<div class="field"><label for="hecsDebt">HECS Debt Balance ($)</label><input type="number" id="hecsDebt" placeholder="25000"></div>
+  <div class="field"><label for="hecsInc">Annual Repayment Income ($)</label><input type="number" id="hecsInc" placeholder="65000"></div>
   <button class="btn-calc" onclick="calcHECS()">Calculate Repayments</button>
 <div class="result-box finance" id="hecsR">
     <div class="result-value finance" id="hecsRVal"></div>
@@ -38,8 +38,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="HELP repayment guidance"><div class="tool-info-panel"><h2>Repayment income is not simply salary</h2><p>Australian compulsory repayments use “repayment income”, which can include taxable income plus specified adjustments. Entering salary alone may not reproduce an assessment.</p></div><div class="tool-info-panel"><h2>Use the correct financial year</h2><p>Thresholds and calculation rules can change. Check the year shown on this page against the current ATO schedule before using the estimate for withholding or a tax return.</p></div><div class="tool-info-panel"><h2>Balance and repayment are different</h2><p>The compulsory amount is based on repayment income, not merely the outstanding debt. Indexation and voluntary repayments affect the balance separately.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a><a href="/bas-gst-calculator" class="related-card">📋 BAS & GST</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="HELP repayment guidance"><div class="tool-info-panel"><h2>Repayment income is not simply salary</h2><p>Australian compulsory repayments use “repayment income”, which can include taxable income plus specified adjustments. Entering salary alone may not reproduce an assessment.</p></div><div class="tool-info-panel"><h2>Use the correct financial year</h2><p>Thresholds and calculation rules can change. Check the year shown on this page against the current ATO schedule before using the estimate for withholding or a tax return.</p></div><div class="tool-info-panel"><h2>Balance and repayment are different</h2><p>The compulsory amount is based on repayment income, not merely the outstanding debt. Indexation and voluntary repayments affect the balance separately.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Worked HELP repayment example (2026–27)</h2><p>At $80,000 repayment income, the marginal formula is ($80,000 − $69,528) × 15% = $1,570.80 before rounding. The displayed whole-dollar amount is $1,571. The estimate is capped at the debt entered, so a $500 remaining debt gives a $500 estimate. Weekly equivalent means annual estimate divided by 52; it is not a payroll withholding table.</p><p>The simple payoff time assumes that income and the annual repayment remain constant, with no indexation or new borrowing. Check the <a href="https://www.ato.gov.au/tax-rates-and-codes/study-and-training-loan-minimum-repayment-income-and-rates">ATO repayment schedule</a> and your current loan account for an actual assessment.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a><a href="/bas-gst-calculator" class="related-card">📋 BAS & GST</a></div></div>
 
 <div class="faq-section">
   <h2>About the HECS-HELP Calculator</h2>
@@ -47,11 +47,11 @@
   <h3 style="margin-top:20px;font-size:1.05rem">How to Use It</h3>
   <ol style="padding-left:1.2em;line-height:1.9">
     <li>Enter your current HECS-HELP debt balance. You can find this in your myGov account under the ATO section.</li>
-    <li>Enter your expected annual income (before tax).</li>
+    <li>Enter annual repayment income, including applicable ATO adjustments; this may differ from salary.</li>
     <li>The calculator applies the current ATO repayment rates to show your compulsory annual repayment and estimated payoff timeline.</li>
   </ol>
   <h3 style="margin-top:20px;font-size:1.05rem">How HECS-HELP Repayments Work</h3>
-  <p>HECS-HELP debt is indexed each year on 1 June to reflect changes in the Consumer Price Index (CPI). This means your debt can increase over time if your compulsory repayments do not keep pace with indexation. Voluntary repayments can be made at any time through the ATO online services in myGov and directly reduce your debt balance. Since the 1 July 2025 reform, repayments use a marginal system: 15% on repayment income above $69,528, rising to 17% above $129,717, and 10% of total repayment income above $186,050. You only pay the higher rate on the portion above each threshold, similar to income tax brackets. Unlike most debt, HECS-HELP has no interest component beyond CPI/WPI indexation, and the debt is cancelled if you pass away before full repayment.</p>
+  <p>Eligible study-loan debt is indexed on 1 June; current policy uses the lower of CPI or WPI. The calculator does not forecast indexation. This means your debt can increase over time if your compulsory repayments do not keep pace with indexation. Voluntary repayments can be made at any time through the ATO online services in myGov and directly reduce your debt balance. Since the 1 July 2025 reform, repayments use a marginal system: 15% on repayment income above $69,528, rising to 17% above $129,717, and 10% of total repayment income above $186,050. You only pay the higher rate on the portion above each threshold, similar to income tax brackets. Unlike most debt, HECS-HELP has no interest component beyond CPI/WPI indexation, and the debt is cancelled if you pass away before full repayment.</p>
   <div class="faq-item" style="margin-top:20px"><button class="faq-question">Should I make voluntary HECS payments? <span class="faq-chevron">&#9660;</span></button>
   <div class="faq-answer"><p>Voluntary repayments can be worthwhile if your debt is growing faster from CPI indexation than you are repaying it compulsorily. In years of high inflation, this can happen on moderate incomes. However, since HECS carries no true interest rate, paying it down faster is generally lower priority than building an emergency fund, reducing high-interest credit card debt, or contributing to superannuation. Assess your full financial picture first.</p></div></div>
 </div>
@@ -64,6 +64,7 @@
     if(inc>186050) annual=inc*0.10;
     else if(inc>129717) annual=9028+(inc-129717)*0.17;
     else if(inc>69528) annual=(inc-69528)*0.15;
+    annual=Math.min(Math.max(0,debt),annual);
     var rate=inc>0?annual/inc:0;
     var years=annual>0?Math.ceil(debt/annual):0;
     document.getElementById('hecsR').className='result-box finance visible';
@@ -73,7 +74,7 @@
       '<div class="result-item"><div class="result-item-label">Effective Rate</div><div class="result-item-value">'+(rate*100).toFixed(1)+'%</div></div>'+
       '<div class="result-item"><div class="result-item-label">Annual Amount</div><div class="result-item-value">$'+fmt(annual)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Weekly Deduction</div><div class="result-item-value">$'+fmt(annual/52)+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Years to Repay</div><div class="result-item-value">'+(years>0?years+' yrs':'Below threshold')+'</div></div>';
+      '<div class="result-item"><div class="result-item-label">Years to Repay</div><div class="result-item-value">'+(debt<=0?'No debt':years>0?years+' yrs (no indexation)':'No repayment at this income')+'</div></div>';
   }</script>
 <footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
   <nav aria-label="Policy links">

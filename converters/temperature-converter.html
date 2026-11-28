@@ -55,9 +55,9 @@
 
   <p style="color:var(--dim);font-size:0.85rem;margin-bottom:16px">Type in any field — all three update simultaneously.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px">
-    <div class="field"><label>Celsius (°C)</label><input type="number" id="degC" placeholder="100" step="any" oninput="tconv('c')"></div>
-    <div class="field"><label>Fahrenheit (°F)</label><input type="number" id="degF" placeholder="212" step="any" oninput="tconv('f')"></div>
-    <div class="field"><label>Kelvin (K)</label><input type="number" id="degK" placeholder="373.15" step="any" oninput="tconv('k')"></div>
+    <div class="field"><label for="degC">Celsius (°C)</label><input type="number" id="degC" placeholder="100" step="any" oninput="tconv('c')"></div>
+    <div class="field"><label for="degF">Fahrenheit (°F)</label><input type="number" id="degF" placeholder="212" step="any" oninput="tconv('f')"></div>
+    <div class="field"><label for="degK">Kelvin (K)</label><input type="number" id="degK" placeholder="373.15" step="any" oninput="tconv('k')"></div>
   </div>
 
   <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:20px">
@@ -110,31 +110,8 @@
   <div class="faq-answer"><p>Yes — at −40°, both scales read the same value: −40°C = −40°F. This is a well-known curiosity of the two scales.</p></div></div>
 </div>
 
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Convert between Celsius, Fahrenheit, and Kelvin. All three fields update live as you type in any one of them. MyCalcTools calculators are designed for quick everyday estimates with clear inputs, instant results and no account required. Results are provided for general information and planning, not as professional financial, medical, legal or trade advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter the values requested in the calculator fields.</li>
-      <li>Choose the option that best matches your situation, unit or goal.</li>
-      <li>Press the calculate button and review the result summary.</li>
-      <li>Adjust your inputs to compare different scenarios.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Checking a quick estimate before making a decision.</li>
-      <li>Comparing two or more everyday scenarios side by side.</li>
-      <li>Planning budgets, meals, projects, dates or personal routines.</li>
-      <li>Double-checking manual calculations with a simple online reference.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Converters</h2><div class="related-grid">
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Type into Celsius, Fahrenheit or Kelvin; the other two values update automatically. These fields convert absolute temperatures, not temperature changes.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Converting an overseas weather forecast.</li><li>Adapting oven temperatures between Celsius and Fahrenheit.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Temperature differences and absolute temperatures are not always converted the same way in scientific formulas.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: oven and weather temperatures</h2><p>180°C equals 356°F and 453.15 K. A 10°C temperature increase is an 18°F increase, not 50°F: the 32-degree offset applies to absolute readings. This converter does not adjust cooking time or tell you which oven mode a recipe assumes.</p></section><div class="related-section"><h2>Related Converters</h2><div class="related-grid">
   <a href="/converters/length-converter" class="related-card"><span>📏</span>Length Converter</a>
   <a href="/converters/weight-converter" class="related-card"><span>⚖️</span>Weight Converter</a>
   <a href="/converters/volume-converter" class="related-card"><span>🧪</span>Volume Converter</a>

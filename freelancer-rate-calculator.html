@@ -23,16 +23,16 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Income Target ($)</label><input type="number" id="frr_inc" placeholder="100000"></div>
+<div class="field"><label for="frr_inc">Income Target ($)</label><input type="number" id="frr_inc" placeholder="100000"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div class="field"><label>Software/Tools ($)</label><input type="number" id="frr_soft" placeholder="2400"></div>
-    <div class="field"><label>Equipment ($)</label><input type="number" id="frr_equip" placeholder="1500"></div>
-    <div class="field"><label>Insurance ($)</label><input type="number" id="frr_ins" placeholder="1200"></div>
-    <div class="field"><label>Marketing ($)</label><input type="number" id="frr_mkt" placeholder="2000"></div>
-    <div class="field"><label>Accounting ($)</label><input type="number" id="frr_acc" placeholder="1500"></div>
-    <div class="field"><label>Other Expenses ($)</label><input type="number" id="frr_oth" placeholder="1000"></div>
+    <div class="field"><label for="frr_soft">Software/Tools ($)</label><input type="number" id="frr_soft" placeholder="2400"></div>
+    <div class="field"><label for="frr_equip">Equipment ($)</label><input type="number" id="frr_equip" placeholder="1500"></div>
+    <div class="field"><label for="frr_ins">Insurance ($)</label><input type="number" id="frr_ins" placeholder="1200"></div>
+    <div class="field"><label for="frr_mkt">Marketing ($)</label><input type="number" id="frr_mkt" placeholder="2000"></div>
+    <div class="field"><label for="frr_acc">Accounting ($)</label><input type="number" id="frr_acc" placeholder="1500"></div>
+    <div class="field"><label for="frr_oth">Other Expenses ($)</label><input type="number" id="frr_oth" placeholder="1000"></div>
   </div>
-  <div class="field"><label>Billable Days per Year</label><input type="number" id="frr_days" placeholder="200"></div>
+  <div class="field"><label for="frr_days">Billable Days per Year</label><input type="number" id="frr_days" placeholder="200"></div>
   <button class="btn-calc" onclick="calcFRR()">Calculate Rate</button>
 <div class="result-box business" id="frrR">
     <div class="result-value business" id="frrRVal"></div>
@@ -46,31 +46,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Full cost-of-business analysis to find your true freelance rate including all expenses. This tool gives a general working estimate — useful for quick decisions, though it's worth double-checking exact figures for anything contractual or tax-related.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your figures — pricing, rate or platform details as relevant.</li>
-      <li>Select the option or platform that matches your setup.</li>
-      <li>Calculate to see the breakdown, including fees or margins where relevant.</li>
-      <li>Run a few scenarios to see which option works out best.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Pricing a product or service before listing it.</li>
-      <li>Working out your real take-home after fees and costs.</li>
-      <li>Comparing platforms or pricing structures side by side.</li>
-      <li>Sanity-checking numbers before a client quote or invoice.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter annual business and personal income requirements, non-billable time and available working hours, then calculate the cost-recovery and recommended quote rates.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Setting a minimum hourly rate before quoting new work.</li><li>Seeing how fewer billable hours affect the rate required.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Market pricing also depends on expertise, value, demand and project risk, not just cost recovery.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: working backwards from annual costs</h2><p>An $80,000 annual income target plus $20,000 total annual expenses is $100,000 to recover. At 200 billable days, the result is $500 a day, $62.50 an hour using eight billable hours per day, and $2,500 for a five-day block. The tool does not add personal tax, GST or a profit buffer; include the relevant provision in your planning and avoid counting it twice.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a></div></div>
 
 <div class="faq-section">
   <h2>About the Freelancer Rate Calculator</h2>

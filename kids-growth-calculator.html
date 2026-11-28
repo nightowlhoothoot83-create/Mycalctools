@@ -8,7 +8,7 @@
 <meta name="google-adsense-account" content="ca-pub-1904958390525375">
 <link rel="stylesheet" href="/style.css">
 
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Child BMI Measurement Calculator (Ages 0\u20135)","description":"Calculate a child","url":"https://mycalctools.net/kids-growth-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://ascensiondigitalgroup.com/#org"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyCalcTools","item":"https://mycalctools.net/"},{"@type":"ListItem","position":2,"name":"Child BMI Measurement Calculator (Ages 0\u20135)","item":"https://mycalctools.net/kids-growth-calculator"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Child BMI Measurement Calculator (Ages 0\u20135)","description":"Calculate raw child BMI from measured height and weight; no percentiles or weight categories.","url":"https://mycalctools.net/kids-growth-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://ascensiondigitalgroup.com/#org"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyCalcTools","item":"https://mycalctools.net/"},{"@type":"ListItem","position":2,"name":"Child BMI Measurement Calculator (Ages 0\u20135)","item":"https://mycalctools.net/kids-growth-calculator"}]}]</script>
 </head><body>
 <div id="brand-strip"></div><div id="nav"></div>
 
@@ -23,13 +23,13 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Child Age (months)</label><input type="number" id="kgAge" placeholder="24" min="0" max="60"></div>
+<div class="field"><label for="kgAge">Child Age (months)</label><input type="number" id="kgAge" placeholder="24" min="0" max="60"></div>
   <div class="toggle-row">
     <button class="toggle-btn active" id="kgBoyBtn" onclick="kgSex('boy')">Boy</button>
     <button class="toggle-btn" id="kgGirlBtn" onclick="kgSex('girl')">Girl</button>
   </div>
-  <div class="field"><label>Height (cm)</label><input type="number" id="kgH" placeholder="85" step="0.1"></div>
-  <div class="field"><label>Weight (kg)</label><input type="number" id="kgW" placeholder="12" step="0.1"></div>
+  <div class="field"><label for="kgH">Height (cm)</label><input type="number" id="kgH" placeholder="85" step="0.1"></div>
+  <div class="field"><label for="kgW">Weight (kg)</label><input type="number" id="kgW" placeholder="12" step="0.1"></div>
   <button class="btn-calc" onclick="calcKG()">Calculate</button>
 <div class="result-box health" id="kgR">
     <div class="result-value health" id="kgRVal"></div>
@@ -43,7 +43,7 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Tool information">
   <div class="tool-info-panel">
     <h2>What this tool actually calculates</h2>
     <p>The result is weight in kilograms divided by height in metres squared. For children, that raw number cannot be interpreted like an adult BMI: age in months, sex and the appropriate growth reference all matter.</p>
@@ -67,7 +67,7 @@
     </ul>
   </div>
 </section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/bmi-calculator" class="related-card">⚖️ BMI Calculator</a><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a></div></div>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Worked measurement example</h2><p>For a child aged 60 months weighing 18 kg and measuring 110 cm, convert height to 1.10 m. BMI is 18 ÷ (1.10 × 1.10) = 14.9 kg/m² when rounded to one decimal place. Selecting boy or girl does not change that arithmetic. It changes which reference chart a clinician uses to interpret the measurement.</p><p>The page does not save these entries or a measurement date. Write down the date yourself. For infants, recumbent length and standing height require different measurement procedures; ask a child health professional which measurement and chart to use.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/bmi-calculator" class="related-card">⚖️ BMI Calculator</a><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a></div></div>
 
 <div class="faq-section">
   <h2>Why this page does not invent a percentile</h2>
@@ -88,9 +88,15 @@
 <script>var _kgSex='boy';
   function kgSex(s){_kgSex=s;document.getElementById('kgBoyBtn').className='toggle-btn'+(s==='boy'?' active':'');document.getElementById('kgGirlBtn').className='toggle-btn'+(s==='girl'?' active':'');}
   function calcKG(){
-    var age=parseFloat(document.getElementById('kgAge').value)||0;
+    var age=Number(document.getElementById('kgAge').value);
     var h=parseFloat(document.getElementById('kgH').value)||0;
     var w=parseFloat(document.getElementById('kgW').value)||0;
+    if(document.getElementById('kgAge').value.trim()==='' || !Number.isInteger(age) || age<0 || age>60 || !Number.isFinite(h) || h<=0 || !Number.isFinite(w) || w<=0){
+      document.getElementById('kgR').className='result-box health visible';
+      document.getElementById('kgRVal').textContent='Check measurements';
+      document.getElementById('kgRLbl').textContent='Enter age in whole months (0–60), positive height and positive weight.';
+      document.getElementById('kgRGrid').textContent='';return;
+    }
     var bmi=(w/((h/100)*(h/100))).toFixed(1);
     document.getElementById('kgR').className='result-box health visible';
     document.getElementById('kgRVal').textContent=(age/12).toFixed(1)+' yrs';
@@ -99,7 +105,7 @@
       '<div class="result-item"><div class="result-item-label">Age</div><div class="result-item-value">'+age+' months</div></div>'+
       '<div class="result-item"><div class="result-item-label">Height</div><div class="result-item-value">'+h+' cm</div></div>'+
       '<div class="result-item"><div class="result-item-label">Weight</div><div class="result-item-value">'+w+' kg</div></div>'+
-      '<div class="result-item"><div class="result-item-label">BMI-for-age</div><div class="result-item-value">'+bmi+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">Raw BMI (kg/m²)</div><div class="result-item-value">'+bmi+'</div></div>'+
       '<div class="result-item" style="grid-column:1/-1"><div class="result-item-label">Note</div><div class="result-item-value" style="font-size:0.8rem;color:var(--muted)">Consult your GP or child health nurse for a full growth assessment.</div></div>';
   }</script>
 <footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">

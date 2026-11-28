@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Total Area (m²)</label><input type="number" id="ffArea" placeholder="200"></div>
-  <div class="field"><label>Climate Zone</label>
+<div class="field"><label for="ffArea">Total Area (m²)</label><input type="number" id="ffArea" placeholder="200"></div>
+  <div class="field"><label for="ffClimate">Climate Zone</label>
     <select id="ffClimate">
       <option value="1.4">Tropical</option>
       <option value="1.2">Subtropical</option>
@@ -51,31 +51,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Estimate food forest yield, plant count and annual harvest based on area and climate zone. This tool gives a general estimate based on standard assumptions — actual results will vary depending on your specific site, equipment and conditions.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your property or system details into the fields.</li>
-      <li>Adjust the inputs to match your location and setup.</li>
-      <li>Calculate to see your estimated result.</li>
-      <li>Try different figures to plan for different scenarios or upgrades.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning a new install or system before committing to it.</li>
-      <li>Estimating running costs or yield before you invest.</li>
-      <li>Comparing a couple of setup sizes or configurations.</li>
-      <li>Getting a rough figure to take to a supplier or installer.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter area in square metres, choose the illustrative climate multiplier and select plant groups. The tool divides 80% of the area equally among selected groups using fixed area-per-plant assumptions.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Estimating how many plants may fit in a proposed growing area.</li><li>Comparing wider and tighter spacing scenarios.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Mature canopy size, climate, water, access paths and species relationships matter more than simple area division.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Worked example and the model assumptions</h2><p>For 200 m² in the Temperate setting, select fruit trees, berry shrubs and herbs. The model reserves 20% of the area, then assigns 160 ÷ 3 = 53.33 m² to each group. It assumes 25 m² per fruit tree, 4 m² per berry shrub and 0.5 m² per herb, rounding each plant count down: 2 trees, 13 shrubs and 106 herbs.</p><p>It then assumes 50 kg per tree, 4 kg per shrub and 0.5 kg per herb, giving 205 kg a year in this hypothetical scenario. Those yields and the climate multipliers (1.4 tropical, 1.2 subtropical, 1 temperate and 0.7 arid) are illustrative constants, not species trial data or harvest predictions. New plantings may take years to bear. There is no editable spacing input, species selection, irrigation model or establishment timeline.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a></div></div>
 </div></div>
 <script>function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function calcFF(){

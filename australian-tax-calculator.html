@@ -23,9 +23,9 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-  <div class="field"><label>Annual Gross Income ($)</label><input type="number" id="atxInc" placeholder="80000"></div>
-  <div class="field"><label>Work-Related Deductions ($)</label><input type="number" id="atxDed" placeholder="0" min="0"></div>
-  <div class="field"><label>Extra Super Contributions ($)</label><input type="number" id="atxSup" placeholder="0" min="0"></div>
+  <div class="field"><label for="atxInc">Annual Gross Income ($)</label><input type="number" id="atxInc" placeholder="80000"></div>
+  <div class="field"><label for="atxDed">Work-Related Deductions ($)</label><input type="number" id="atxDed" placeholder="0" min="0"></div>
+  <div class="field"><label for="atxSup">Extra Super Contributions ($)</label><input type="number" id="atxSup" placeholder="0" min="0"></div>
   <button class="btn-calc" onclick="calcATX()">Calculate Tax</button>
   <div class="result-box finance" id="atxR">
     <div class="result-value finance" id="atxRVal"></div>
@@ -49,29 +49,7 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Estimate Australian resident income tax for FY2026-27 using the legislated resident tax rates and the Low Income Tax Offset. The Medicare levy component is simplified because reductions, exemptions and family thresholds depend on circumstances not collected by this calculator.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your annual gross income.</li>
-      <li>Add eligible deductions and any relevant deductible personal super contribution you want included in this estimate.</li>
-      <li>Calculate to see estimated taxable income, income tax, LITO, Medicare estimate and take-home amounts.</li>
-      <li>Use the result for general planning and confirm your actual liability with the ATO or a registered tax agent.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Estimating take-home income when comparing salary offers.</li>
-      <li>Testing the effect of legitimate work-related deductions on taxable income.</li>
-      <li>Creating a rough household budget before tax time.</li>
-    </ul>
-  </div>
-</section>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter annual gross income, work-related deductions and any deductible personal super contribution you want included, then calculate the estimated tax and take-home breakdown.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Estimating take-home pay from an annual income.</li><li>Testing how deductions change an approximate taxable-income result.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Tax law and thresholds can change, and offsets, residency, HELP debts and special circumstances may alter liability.</p></div></section>
 <div class="related-section"><h2>Related Tools</h2><div class="related-grid">
   <a href="/pay-calculator" class="related-card">💵 Pay Calculator</a>
   <a href="/hecs-help-calculator" class="related-card">🎓 HECS-HELP</a>

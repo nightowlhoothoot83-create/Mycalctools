@@ -9,7 +9,7 @@ const ALL_TOOLS = [
   { name: 'Sleep Cycle Calculator', file: 'sleep-cycle-calculator', cat: 'Health', emoji: '😴' },
   { name: 'Water Intake Calculator', file: 'water-intake-calculator', cat: 'Health', emoji: '💧' },
   { name: 'Period Calculator', file: 'period-calculator', cat: 'Health', emoji: '📅' },
-  { name: 'Kids Growth Calculator', file: 'kids-growth-calculator', cat: 'Health', emoji: '📏' },
+  { name: 'Child BMI Measurement Calculator', file: 'kids-growth-calculator', cat: 'Health', emoji: '📏' },
   { name: 'Loan Calculator', file: 'loan-calculator', cat: 'Finance', emoji: '💰' },
   { name: 'Mortgage Calculator', file: 'mortgage-calculator', cat: 'Finance', emoji: '🏠' },
   { name: 'Tax Calculator', file: 'tax-calculator', cat: 'Finance', emoji: '🧾' },
@@ -126,7 +126,7 @@ function renderFooter() {
           <span class="nav-logo-text">MyCalcTools</span>
             </a>
             <p>Free online calculators for everyday life. No accounts, no noise. Just answers.</p>
-            <p style="margin-top:8px;font-size:0.75rem">© 2025 MyCalcTools · Part of the Ascension Digital Group</p>
+            <p style="margin-top:8px;font-size:0.75rem">© 2026 MyCalcTools · Part of the Ascension Digital Group</p>
             <div class="footer-social" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
               <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.06);color:#e8eaf6;transition:background .2s" onmouseover="this.style.background='rgba(139,92,246,.25)'" onmouseout="this.style.background='rgba(255,255,255,.06)'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12"/></svg></a>
               <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.06);color:#e8eaf6;transition:background .2s" onmouseover="this.style.background='rgba(139,92,246,.25)'" onmouseout="this.style.background='rgba(255,255,255,.06)'"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.7 0-3.1 0-4.1.1-1.1 0-1.8.2-2.4.5-.7.2-1.2.6-1.7 1.1-.5.5-.9 1-1.1 1.7-.3.6-.4 1.3-.5 2.4C2.1 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 1.1.2 1.8.5 2.4.2.7.6 1.2 1.1 1.7.5.5 1 .9 1.7 1.1.6.3 1.3.4 2.4.5C8.9 21.9 9.3 22 12 22s3.1 0 4.1-.1c1.1-.1 1.8-.2 2.4-.5.7-.2 1.2-.6 1.7-1.1.5-.5.9-1 1.1-1.7.3-.6.4-1.3.5-2.4.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-1.1-.2-1.8-.5-2.4-.2-.7-.6-1.2-1.1-1.7-.5-.5-1-.9-1.7-1.1-.6-.3-1.3-.4-2.4-.5C15.1 2 14.7 2 12 2m0 1.8c2.7 0 3 0 4 .1 1 0 1.5.2 1.9.3.5.2.8.4 1.1.7.3.3.5.6.7 1.1.2.4.3.9.3 1.9.1 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.5-.3 1.9-.2.5-.4.8-.7 1.1-.3.3-.6.5-1.1.7-.4.2-.9.3-1.9.3-1 .1-1.3.1-4 .1s-3 0-4-.1c-1 0-1.5-.2-1.9-.3-.5-.2-.8-.4-1.1-.7-.3-.3-.5-.6-.7-1.1-.2-.4-.3-.9-.3-1.9-.1-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.5.3-1.9.2-.5.4-.8.7-1.1.3-.3.6-.5 1.1-.7.4-.2.9-.3 1.9-.3 1-.1 1.3-.1 4-.1M12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2m0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6m6.5-8.6a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0"/></svg></a>
@@ -145,7 +145,7 @@ function renderFooter() {
               <li><a href="/pregnancy-calculator">Pregnancy Calculator</a></li>
               <li><a href="/sleep-cycle-calculator">Sleep Cycle</a></li>
               <li><a href="/water-intake-calculator">Water Intake</a></li>
-              <li><a href="/kids-growth-calculator">Kids Growth</a></li>
+              <li><a href="/kids-growth-calculator">Child BMI</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -175,7 +175,7 @@ function renderFooter() {
           </div>
         </div>
         <div class="footer-bottom">
-          <p>© 2025 MyCalcTools · Part of the <strong>Ascension Digital Group</strong></p>
+          <p>© 2026 MyCalcTools · Part of the <strong>Ascension Digital Group</strong></p>
           <p><a href="https://www.mycalendartools.net" target="_blank" rel="noopener" style="color:var(--dim)">Sister site: mycalendartools.net</a></p>
         </div>
       </div>

@@ -18,13 +18,13 @@
 <div class="tool-header">
   <div class="tool-header-icon" style="background:rgba(134,239,172,0.12);border:1px solid rgba(134,239,172,0.3)">☀️</div>
   <h1>Solar & Battery Calculator</h1>
-  <p>Calculate recommended solar panels and battery bank for your Australian off-grid system.</p>
+  <p>Calculate illustrative panel count and battery bank for your Australian off-grid system.</p>
   <div style="margin-top:10px"><span class="tag eco">Off-Grid Sizing</span><span class="tag eco">AU Sun Hours</span></div>
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Daily Energy Use (kWh)</label><input type="number" id="solKwh" placeholder="10" step="0.5"></div>
-  <div class="field"><label>State (Peak Sun Hours)</label>
+<div class="field"><label for="solKwh">Daily Energy Use (kWh)</label><input type="number" id="solKwh" placeholder="10" step="0.5"></div>
+  <div class="field"><label for="solState">State (Peak Sun Hours)</label>
     <select id="solState">
       <option value="5.5">QLD (5.5 hrs/day)</option>
       <option value="4.9">NSW (4.9 hrs/day)</option>
@@ -36,8 +36,8 @@
       <option value="4.8">ACT (4.8 hrs/day)</option>
     </select>
   </div>
-  <div class="field"><label>Battery Days Autonomy</label><input type="number" id="solDays" placeholder="2" min="1" max="7"></div>
-  <div class="field"><label>System Voltage</label>
+  <div class="field"><label for="solDays">Battery Days Autonomy</label><input type="number" id="solDays" placeholder="2" min="1" max="7"></div>
+  <div class="field"><label for="solV">System Voltage</label>
     <select id="solV"><option value="12">12V</option><option value="24">24V</option><option value="48" selected>48V</option></select>
   </div>
   <button class="btn-calc" onclick="calcSol()">Calculate System</button>
@@ -49,35 +49,12 @@
 
 </div>
 <div class="sidebar">
-  <div class="info-card"><h3>About</h3><p>Calculate recommended solar panels and battery bank for your Australian off-grid system.</p></div>
+  <div class="info-card"><h3>About</h3><p>Calculate illustrative panel count and battery bank for your Australian off-grid system.</p></div>
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate recommended solar panels and battery bank for your Australian off-grid system. This tool gives a general estimate based on standard assumptions — actual results will vary depending on your specific site, equipment and conditions.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter average daily energy use in kWh from your electricity bill.</li>
-      <li>Choose the sun-hours assumption, autonomy days and system voltage.</li>
-      <li>Calculate to see panel count and battery storage estimates.</li>
-      <li>Compare scenarios while keeping the same units and checking the assumptions below.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning a new install or system before committing to it.</li>
-      <li>Estimating running costs or yield before you invest.</li>
-      <li>Comparing a couple of setup sizes or configurations.</li>
-      <li>Getting a rough figure to take to a supplier or installer.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/electricity-calculator" class="related-card">⚡ Electricity Calculator</a><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter average daily electricity use in kWh, select the state sun-hours assumption, battery autonomy days and system voltage, then calculate panel count and nominal battery storage for installer review.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Comparing panel counts when daily use changes from 10 to 20 kWh under the same sun-hours assumption.</li><li>Comparing nominal battery capacity for one versus two days of autonomy.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Roof orientation, shading, inverter limits, tariffs, weather and battery efficiency all affect real performance.</p></div></section>
+<figure class="container" style="margin:24px auto"><img src="/assets/solar-sizing-example.svg" alt="Solar worked example: 20 kWh per day gives 17 assumed 300 W panels at 5 sun hours, plus 50 kWh nominal battery storage for two days at 80% usable capacity." width="1000" height="620" loading="lazy" style="display:block;width:100%;height:auto"><figcaption>Power (kW) sizes the array; energy (kWh) describes daily use and battery storage. The assumptions are shown so the figures can be checked.</figcaption></figure><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/electricity-calculator" class="related-card">⚡ Electricity Calculator</a><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a></div></div>
 
 <div class="faq-section">
   <h2>About the Solar &amp; Battery Calculator</h2>
@@ -89,28 +66,31 @@
     <li>Enter the battery days of autonomy and select the system voltage (12, 24 or 48 V).</li>
     <li>Review the number of 300 W panels, battery amp-hours at the selected voltage, nominal battery kWh and illustrative component cost.</li>
   </ol>
-  <h3 style="margin-top:20px;font-size:1.05rem">Formula and worked example</h3><p>The array estimate is daily kWh ÷ peak-sun hours × 1.25. Each assumed panel is 0.3 kW, so panel count is rounded up after dividing array kW by 0.3. Battery amp-hours are daily kWh × 1000 × autonomy days ÷ voltage ÷ 0.8, rounded up. Nominal battery kWh are amp-hours × voltage ÷ 1000.</p><p>For 20 kWh/day, 5 sun hours, 2 autonomy days and 48 V, the estimate is 17 × 300 W panels and 1,042 Ah (50.0 kWh nominal storage). The 25% array allowance and 80% battery-use assumption are fixed, not selectable controls. The displayed cost assumes $300 per panel plus $0.50 per nominal battery Wh; it is not a supplier quote and excludes installation, inverter, wiring and other equipment. This tool does not calculate payback, rebates or an overnight-use percentage.</p><h3 style="margin-top:20px;font-size:1.05rem">Solar in Australia</h3>
-  <p>Australia has some of the world's best solar resources — particularly in Queensland, South Australia, and Western Australia, where peak sun hours regularly exceed 5–6 hours per day. The typical Australian home uses 15–20 kWh per day and suits a 6.6 kW solar system with an optional 10 kWh battery. Federal and state government rebates apply through the Small-scale Technology Certificate (STC) scheme, which reduces upfront installation costs. Feed-in tariffs (FiTs) paid for excess electricity exported to the grid vary by state and retailer — compare your options at Energy Made Easy (energymadeeasy.gov.au).</p>
-  <div class="faq-item" style="margin-top:20px"><button class="faq-question">How long does it take solar panels to pay for themselves? <span class="faq-chevron">&#9660;</span></button>
-  <div class="faq-answer"><p>The typical payback period for a residential solar system in Australia is 3–6 years, depending on system size, your electricity usage pattern, local electricity prices, and whether you receive government rebates. High daytime electricity users (running appliances during the day rather than at night) see the fastest payback. Adding battery storage extends the payback period but increases self-consumption and provides backup power during outages.</p></div></div>
+  <h3 style="margin-top:20px;font-size:1.05rem">Formula and worked example</h3><p>The array estimate is daily kWh ÷ peak-sun hours × 1.25. Each assumed panel is 0.3 kW, so panel count is rounded up after dividing array kW by 0.3. Battery amp-hours are daily kWh × 1000 × autonomy days ÷ voltage ÷ 0.8, rounded up. Nominal battery kWh are amp-hours × voltage ÷ 1000.</p><p>For 20 kWh/day, 5 sun hours, 2 autonomy days and 48 V, the estimate is 17 × 300 W panels and 1,042 Ah (50.0 kWh nominal storage). The 25% array allowance and 80% battery-use assumption are fixed, not selectable controls. The displayed cost assumes $300 per panel plus $0.50 per nominal battery Wh; it is not a supplier quote and excludes installation, inverter, wiring and other equipment. This tool does not calculate payback, rebates or an overnight-use percentage.</p><h3 style="margin-top:20px;font-size:1.05rem">Why an installer needs more information</h3><p>The state sun-hour values are illustrative fixed assumptions, not verified site measurements. Annual-average sun can overstate winter output. Shading, panel tilt, consecutive cloudy days, inverter capacity and appliance starting loads need separate assessment. The battery allowance assumes 80% usable capacity; it does not add a separate allowance for inverter losses or ageing. No backup operation, rebate eligibility or financial payback is established by this calculation.</p><div class="faq-item" style="margin-top:20px"><button class="faq-question">Does a battery automatically provide backup? <span class="faq-chevron">&#9660;</span></button><div class="faq-answer"><p>No. Backup depends on compatible inverter and battery equipment, circuit design and installation. Ask the installer what can operate during an outage and for how long.</p></div></div>
 </div>
 </div></div>
 <script>function calcSol(){
     var kwh=parseFloat(document.getElementById('solKwh').value)||0;
     var sun=parseFloat(document.getElementById('solState').value);
-    var days=parseFloat(document.getElementById('solDays').value)||2;
+    var days=document.getElementById('solDays').value.trim()===''?2:Number(document.getElementById('solDays').value);
     var v=parseFloat(document.getElementById('solV').value);
+    if(!Number.isFinite(kwh)||kwh<=0||!Number.isFinite(days)||days<1||days>7||!Number.isFinite(sun)||sun<=0||![12,24,48].includes(v)){
+      document.getElementById('solR').className='result-box eco visible';
+      document.getElementById('solRVal').textContent='Check inputs';
+      document.getElementById('solRLbl').textContent='Enter positive daily kWh and 1–7 autonomy days.';
+      document.getElementById('solRGrid').textContent='';return;
+    }
     var panels=Math.ceil((kwh/sun*1.25)/0.3);
     var ah=Math.ceil(kwh*1000*days/v/0.8);
     var cost=panels*300+ah*v*0.5;
     document.getElementById('solR').className='result-box eco visible';
     document.getElementById('solRVal').textContent=panels+'×300W';
-    document.getElementById('solRLbl').textContent='recommended solar panels';
+    document.getElementById('solRLbl').textContent='illustrative panel count';
     document.getElementById('solRGrid').innerHTML=
       '<div class="result-item"><div class="result-item-label">Panels Needed</div><div class="result-item-value">'+panels+' × 300W</div></div>'+
       '<div class="result-item"><div class="result-item-label">Battery Bank</div><div class="result-item-value">'+ah+'Ah @ '+v+'V</div></div>'+
       '<div class="result-item"><div class="result-item-label">Battery kWh</div><div class="result-item-value">'+(ah*v/1000).toFixed(1)+' kWh</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Est. System Cost</div><div class="result-item-value">~$'+cost.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'</div></div>';
+      '<div class="result-item"><div class="result-item-label">Illustrative Component Cost</div><div class="result-item-value">~$'+cost.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'</div></div>';
   }</script>
 <footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
   <nav aria-label="Policy links">

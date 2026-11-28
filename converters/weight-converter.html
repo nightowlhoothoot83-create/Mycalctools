@@ -55,26 +55,26 @@
 
   <h3 style="color:var(--dim);font-size:0.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px">Pounds ↔ Kilograms</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-    <div class="field"><label>Pounds (lb)</label><input type="number" id="lbIn" placeholder="150" step="any" oninput="wconv('lb')"></div>
-    <div class="field"><label>Kilograms (kg)</label><input type="number" id="kgOut1" placeholder="68.04" step="any" oninput="wconv('kg1')"></div>
+    <div class="field"><label for="lbIn">Pounds (lb)</label><input type="number" id="lbIn" placeholder="150" step="any" oninput="wconv('lb')"></div>
+    <div class="field"><label for="kgOut1">Kilograms (kg)</label><input type="number" id="kgOut1" placeholder="68.04" step="any" oninput="wconv('kg1')"></div>
   </div>
 
   <h3 style="color:var(--dim);font-size:0.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px">Ounces ↔ Grams</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-    <div class="field"><label>Ounces (oz)</label><input type="number" id="ozIn" placeholder="16" step="any" oninput="wconv('oz')"></div>
-    <div class="field"><label>Grams (g)</label><input type="number" id="gOut" placeholder="453.6" step="any" oninput="wconv('g')"></div>
+    <div class="field"><label for="ozIn">Ounces (oz)</label><input type="number" id="ozIn" placeholder="16" step="any" oninput="wconv('oz')"></div>
+    <div class="field"><label for="gOut">Grams (g)</label><input type="number" id="gOut" placeholder="453.6" step="any" oninput="wconv('g')"></div>
   </div>
 
   <h3 style="color:var(--dim);font-size:0.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px">Stone ↔ Kilograms</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-    <div class="field"><label>Stone (st)</label><input type="number" id="stIn" placeholder="11" step="any" oninput="wconv('st')"></div>
-    <div class="field"><label>Kilograms (kg)</label><input type="number" id="kgOut3" placeholder="69.85" step="any" oninput="wconv('kg3')"></div>
+    <div class="field"><label for="stIn">Stone (st)</label><input type="number" id="stIn" placeholder="11" step="any" oninput="wconv('st')"></div>
+    <div class="field"><label for="kgOut3">Kilograms (kg)</label><input type="number" id="kgOut3" placeholder="69.85" step="any" oninput="wconv('kg3')"></div>
   </div>
 
   <h3 style="color:var(--dim);font-size:0.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px">Metric Tonnes ↔ US Tons</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
-    <div class="field"><label>Metric Tonnes (t)</label><input type="number" id="tIn" placeholder="1" step="any" oninput="wconv('t')"></div>
-    <div class="field"><label>US Short Tons</label><input type="number" id="tonOut" placeholder="1.102" step="any" oninput="wconv('ton')"></div>
+    <div class="field"><label for="tIn">Metric Tonnes (t)</label><input type="number" id="tIn" placeholder="1" step="any" oninput="wconv('t')"></div>
+    <div class="field"><label for="tonOut">US Short Tons</label><input type="number" id="tonOut" placeholder="1.102" step="any" oninput="wconv('ton')"></div>
   </div>
 
   <div style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:20px;margin-top:8px">
@@ -125,31 +125,8 @@
   <div class="faq-answer"><p>No. A metric tonne (1,000 kg) is slightly heavier than a US short ton (2,000 lb ≈ 907.2 kg). There is also a UK long ton (2,240 lb ≈ 1,016 kg). This converter uses the metric tonne vs US short ton pairing, which is the most common source of confusion.</p></div></div>
 </div>
 
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Convert between metric and imperial weight units instantly. Enter a value on either side and the other updates live. MyCalcTools calculators are designed for quick everyday estimates with clear inputs, instant results and no account required. Results are provided for general information and planning, not as professional financial, medical, legal or trade advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter the values requested in the calculator fields.</li>
-      <li>Choose the option that best matches your situation, unit or goal.</li>
-      <li>Press the calculate button and review the result summary.</li>
-      <li>Adjust your inputs to compare different scenarios.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Checking a quick estimate before making a decision.</li>
-      <li>Comparing two or more everyday scenarios side by side.</li>
-      <li>Planning budgets, meals, projects, dates or personal routines.</li>
-      <li>Double-checking manual calculations with a simple online reference.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Converters</h2><div class="related-grid">
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Type into either field of the relevant pair: pounds and kilograms, ounces and grams, stone and kilograms, or metric tonnes and US short tons.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Converting recipe or parcel weights.</li><li>Comparing product specifications listed in different unit systems.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Mass and force are technically different quantities, although everyday 'weight' conversions usually refer to mass.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: check a parcel weight</h2><p>A 2 kg parcel is about 4.4092 lb. One US short ton is 2,000 lb, approximately 907.1847 kg; it differs from a 1,000 kg metric tonne. Check which kind of ton an imported specification uses before comparing capacities.</p></section><div class="related-section"><h2>Related Converters</h2><div class="related-grid">
   <a href="/converters/length-converter" class="related-card"><span>📏</span>Length Converter</a>
   <a href="/converters/volume-converter" class="related-card"><span>🧪</span>Volume Converter</a>
   <a href="/converters/temperature-converter" class="related-card"><span>🌡️</span>Temperature Converter</a>

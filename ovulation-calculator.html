@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Last Period Start Date</label><input type="date" id="ovLMP"></div>
-  <div class="field"><label>Cycle Length (days)</label><input type="number" id="ovCycle" value="28" min="20" max="45"></div>
+<div class="field"><label for="ovLMP">Last Period Start Date</label><input type="date" id="ovLMP"></div>
+  <div class="field"><label for="ovCycle">Cycle Length (days)</label><input type="number" id="ovCycle" value="28" min="20" max="45"></div>
   <button class="btn-calc" onclick="calcOv()">Calculate</button>
 <div class="result-box health" id="ovR">
     <div class="result-value health" id="ovRVal"></div>
@@ -38,35 +38,12 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your next ovulation date, fertile window and next period based on your cycle. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/period-calculator" class="related-card">📅 Period Calculator</a><a href="/due-date-calculator" class="related-card">👶 Due Date</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the first day of the last period and usual cycle length, then calculate the estimated fertile window, ovulation day and next period.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Estimating the middle of a regular menstrual cycle.</li><li>Planning when to track ovulation signs such as temperature or test strips.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Ovulation does not occur on exactly the same cycle day for everyone and can shift from month to month.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: a regular 28-day cycle</h2><p>With a period start date of 1 January 2026 and a 28-day cycle, this model places the next period on 29 January and estimated ovulation on 15 January, fourteen days before that next period. Its displayed planning window runs from five days before to one day after that estimated date. The formula cannot confirm ovulation and must not be used as reliable contraception.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/period-calculator" class="related-card">📅 Period Calculator</a><a href="/due-date-calculator" class="related-card">👶 Due Date</a></div></div>
 </div></div>
-<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-14);document.getElementById('ovLMP').value=d.toISOString().split('T')[0];});
+<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-14);document.getElementById('ovLMP').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');});
   function calcOv(){
-    var lmp=new Date(document.getElementById('ovLMP').value);
+    var lmp=new Date(document.getElementById('ovLMP').value+'T00:00:00');
     var cycle=parseFloat(document.getElementById('ovCycle').value)||28;
     var ov=new Date(lmp);ov.setDate(lmp.getDate()+cycle-14);
     var fs=new Date(ov);fs.setDate(ov.getDate()-5);

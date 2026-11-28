@@ -18,17 +18,17 @@
 <div class="tool-header">
   <div class="tool-header-icon" style="background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.3)">🧾</div>
   <h1>Tax Calculator</h1>
-  <p>Calculate income tax and take-home pay for Australia, UK or US.</p>
+  <p>Estimate income after modelled income tax for the selected region and year. Other payroll deductions can apply.</p>
   <div style="margin-top:10px"><span class="tag finance">AU / UK / US</span><span class="tag finance">Medicare Levy</span></div>
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Annual Income ($)</label><input type="number" id="txInc" placeholder="60000"></div>
-  <div class="field"><label>Country</label>
+<div class="field"><label for="txInc">Annual Gross Income (AUD / GBP / USD)</label><input type="number" id="txInc" placeholder="60000"></div>
+  <div class="field"><label for="txCountry">Country</label>
     <select id="txCountry">
       <option value="au">Australia (ATO FY2026-27 estimate)</option>
-      <option value="uk">United Kingdom</option>
-      <option value="us">United States (Federal)</option>
+      <option value="uk">England, Wales &amp; Northern Ireland (2026–27)</option>
+      <option value="us">United States (2026, single filer)</option>
     </select>
   </div>
   <button class="btn-calc" onclick="calcTax()">Calculate</button>
@@ -40,12 +40,12 @@
 
 </div>
 <div class="sidebar">
-  <div class="info-card"><h3>About</h3><p>Calculate income tax and take-home pay for Australia, UK or US.</p></div>
+  <div class="info-card"><h3>About</h3><p>Estimate income after modelled income tax for the selected region and year. Other payroll deductions can apply.</p></div>
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Multi-country tax comparison guidance"><div class="tool-info-panel"><h2>A rough comparison, not a return</h2><p>This page applies a simplified set of national brackets. It cannot model filing status, residency, deductions, state or local tax, social contributions, credits or treaty treatment.</p></div><div class="tool-info-panel"><h2>Do not compare currencies as if equal</h2><p>An AU$ salary, a UK pound salary and a US dollar salary have different purchasing power and legal tax settings. Use this tool only to understand bracket mechanics within one selected country.</p></div><div class="tool-info-panel"><h2>Prefer the dedicated Australian page</h2><p>For an Australian resident estimate, use the linked FY2026–27 calculator, which shows its year and assumptions more clearly. Confirm any filing decision with the relevant revenue authority.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax Calculator</a><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Multi-country tax comparison guidance"><div class="tool-info-panel"><h2>A rough comparison, not a return</h2><p>This page applies a simplified set of national brackets. It cannot model filing status, residency, deductions, state or local tax, social contributions, credits or treaty treatment.</p></div><div class="tool-info-panel"><h2>Do not compare currencies as if equal</h2><p>An AU$ salary, a UK pound salary and a US dollar salary have different purchasing power and legal tax settings. Use this tool only to understand bracket mechanics within one selected country.</p></div><div class="tool-info-panel"><h2>Prefer the dedicated Australian page</h2><p>For an Australian resident estimate, use the linked FY2026–27 calculator, which shows its year and assumptions more clearly. Confirm any filing decision with the relevant revenue authority.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Exactly what each country estimate covers</h2><p><strong>Australia, 2026–27:</strong> resident income-tax bands and the low-income tax offset, with a simplified Medicare estimate. It does not calculate HELP repayments, the Medicare levy surcharge, family thresholds or all low-income levy reductions.</p><p><strong>England, Wales and Northern Ireland, 2026–27:</strong> ordinary non-savings income, the £12,570 personal allowance (reduced above £100,000) and 20%, 40% and 45% bands. Scotland, National Insurance, student loans and special reliefs are excluded.</p><p><strong>US, tax year 2026:</strong> single filing status, the $16,100 standard deduction and federal ordinary-income brackets. State taxes, FICA, credits, itemised deductions, additional age/blindness deductions and special income types are excluded. This is not complete take-home pay.</p><h3>Worked comparison examples</h3><p>£50,000 ordinary UK income gives £37,430 after the standard allowance; tax is £7,486 and income after that tax is £42,514 before National Insurance and other deductions. A single US filer with $60,000 gross income has $43,900 taxable after the standard deduction: $1,240 + 12% of $31,500 = $5,020 federal income tax.</p><p>Sources checked 28 November 2026: <a href="https://www.gov.uk/income-tax-rates">GOV.UK income-tax rates</a>, <a href="https://www.irs.gov/publications/p505">IRS Publication 505, 2026 schedules</a>, and <a href="https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents">ATO resident rates</a>. Enter each country’s own currency; the tool does not convert exchange rates.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax Calculator</a><a href="/pay-calculator" class="related-card">💵 Pay Calculator</a></div></div>
 </div></div>
 <script>function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function calcTax(){
@@ -61,27 +61,26 @@
       tax=Math.max(0,tax-lito)+(inc<26000?0:inc*0.02);
       note='Includes Medicare 2%';
     } else if(c==='uk'){
-      if(inc>150000)tax=52460+(inc-150000)*0.45;
-      else if(inc>50270)tax=8236+(inc-50270)*0.4;
-      else if(inc>12570)tax=(inc-12570)*0.2;
-      note='UK Tax 2025-26';
+      var allowance=Math.max(0,12570-Math.max(0,inc-100000)/2);
+      var taxable=Math.max(0,inc-allowance);
+      tax=Math.min(taxable,37700)*0.20+Math.min(Math.max(0,taxable-37700),87440)*0.40+Math.max(0,taxable-125140)*0.45;
+      note='England/Wales/NI 2026-27; income tax only';
     } else {
-      if(inc>578125)tax=174238+(inc-578125)*0.37;
-      else if(inc>231250)tax=47105+(inc-231250)*0.35;
-      else if(inc>89075)tax=10294+(inc-89075)*0.22;
-      else if(inc>41775)tax=4807+(inc-41775)*0.22;
-      else if(inc>10275)tax=(inc-10275)*0.12;
-      note='US Federal only';
+      var taxable=Math.max(0,inc-16100);
+      var bands=[[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[Infinity,0.37]],previous=0;
+      bands.forEach(function(b){tax+=Math.max(0,Math.min(taxable,b[0])-previous)*b[1];previous=b[0];});
+      note='US 2026 single; federal income tax only';
     }
+    var currency=c==='uk'?'£':'$';
     var th=inc-tax;
     document.getElementById('txR').className='result-box finance visible';
-    document.getElementById('txRVal').textContent='$'+fmt(th);
-    document.getElementById('txRLbl').textContent='take-home ('+note+')';
+    document.getElementById('txRVal').textContent=currency+fmt(th);
+    document.getElementById('txRLbl').textContent='income after modelled tax ('+note+')';
     document.getElementById('txRGrid').innerHTML=
-      '<div class="result-item"><div class="result-item-label">Gross Income</div><div class="result-item-value">$'+fmt(inc)+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Tax Payable</div><div class="result-item-value">$'+fmt(tax)+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Take-Home</div><div class="result-item-value">$'+fmt(th)+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Effective Rate</div><div class="result-item-value">'+(tax/inc*100).toFixed(1)+'%</div></div>';
+      '<div class="result-item"><div class="result-item-label">Gross Income</div><div class="result-item-value">'+currency+fmt(inc)+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">Tax Payable</div><div class="result-item-value">'+currency+fmt(tax)+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">After Modelled Tax</div><div class="result-item-value">'+currency+fmt(th)+'</div></div>'+
+      '<div class="result-item"><div class="result-item-label">Effective Rate</div><div class="result-item-value">'+(inc>0?tax/inc*100:0).toFixed(1)+'%</div></div>';
   }</script>
 
 

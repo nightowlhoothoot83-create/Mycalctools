@@ -23,7 +23,7 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Egg Size</label>
+<div class="field"><label for="eggSize">Egg Size</label>
     <select id="eggSize">
       <option value="small">Small (under 53g)</option>
       <option value="medium" selected>Medium (53–63g)</option>
@@ -31,16 +31,16 @@
       <option value="xlarge">Extra Large (73g+)</option>
     </select>
   </div>
-  <div class="field"><label>Desired Doneness</label>
+  <div class="field"><label for="eggDone">Desired Doneness</label>
     <select id="eggDone">
       <option value="soft">Soft boiled (runny yolk)</option>
       <option value="medium" selected>Medium (jammy yolk)</option>
       <option value="hard">Hard boiled (firm yolk)</option>
     </select>
   </div>
-  <div class="field"><label>Starting Temperature</label>
+  <div class="field"><label for="eggTemp">Starting Temperature</label>
     <select id="eggTemp">
-      <option value="0" selected>Fridge cold (+1 min)</option>
+      <option value="0" selected>Fridge cold (baseline)</option>
       <option value="-1">Room temperature</option>
     </select>
   </div>
@@ -57,31 +57,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate the perfect boiling time for your egg based on size and desired doneness. This tool is built for quick, practical use in the kitchen — no account, no fuss, just a fast conversion or calculation when you need one.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your quantities, sizes or timings into the fields.</li>
-      <li>Select the unit or option that matches what you're working with.</li>
-      <li>Calculate to get your converted amount or adjusted timing.</li>
-      <li>Tweak the numbers if you're scaling a recipe up or down.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Scaling a recipe up or down for a different number of servings.</li>
-      <li>Converting between units when a recipe uses ones you don't have measures for.</li>
-      <li>Getting cooking times right for different appliances or ingredient sizes.</li>
-      <li>Double-checking a substitution or conversion mid-recipe.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/airfryer-calculator" class="related-card">🍳 Air Fryer Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Choose egg size, starting temperature and preferred centre, then calculate the suggested boiling time and start a separate kitchen timer when the water is ready.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Timing breakfast eggs to a preferred centre.</li><li>Adjusting timing when moving between small and large eggs.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Starting temperature, altitude, pan size and burner strength can shift the ideal time.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: large eggs from the fridge</h2><p>Choose Large, Medium centre and the refrigerator-cold starting option. The cold-egg baseline for a large egg with a medium centre is 9 minutes; the room-temperature option subtracts one minute. Place the egg gently into already-boiling water and time from that point; cool it promptly afterwards.</p><p>This is a timing guide, not an altitude-adjusted cooking model. There is no altitude input. Pan conditions and egg temperature can change the centre, so test the result and adjust the next batch. The tool does not run a countdown timer.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/airfryer-calculator" class="related-card">🍳 Air Fryer Calculator</a></div></div>
 </div></div>
 <script>var eggTimes={small:{soft:5,medium:7,hard:10},medium:{soft:6,medium:8,hard:11},large:{soft:7,medium:9,hard:12},xlarge:{soft:8,medium:10,hard:13}};
   var eggTips={soft:'Place in boiling water gently. Transfer to ice water immediately.',medium:'Place in boiling water. Ice bath stops cooking and makes peeling easier.',hard:'Place in boiling water. Cold water bath after for easy peeling.'};
