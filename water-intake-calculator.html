@@ -27,8 +27,8 @@
     <button class="toggle-btn active" id="wtKgBtn" onclick="wtSetUnit('kg')">Kilograms</button>
     <button class="toggle-btn" id="wtLbBtn" onclick="wtSetUnit('lbs')">Pounds</button>
   </div>
-  <div class="field"><label>Weight</label><input type="number" id="wtWeight" placeholder="70"></div>
-  <div class="field"><label>Activity Level</label>
+  <div class="field"><label for="wtWeight">Weight</label><input type="number" id="wtWeight" placeholder="70"></div>
+  <div class="field"><label for="wtAct">Activity Level</label>
     <select id="wtAct">
       <option value="1">Sedentary</option>
       <option value="1.2" selected>Moderately active</option>
@@ -36,7 +36,7 @@
       <option value="1.6">Athlete / Heavy exercise</option>
     </select>
   </div>
-  <div class="field"><label>Climate</label>
+  <div class="field"><label for="wtClimate">Climate</label>
     <select id="wtClimate">
       <option value="1" selected>Temperate</option>
       <option value="1.1">Hot / Humid</option>
@@ -56,31 +56,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Find your daily water intake target based on weight, activity level and climate. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a><a href="/bmi-calculator" class="related-card">⚖️ BMI Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter body weight, choose the activity level and climate adjustment, then calculate a practical daily fluid target.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Setting a rough daily water goal.</li><li>Comparing estimated fluid needs on more active and less active days.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Fluid needs also change with climate, pregnancy, illness, diet and some medications.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: what the water formula assumes</h2><p>For 70 kg and activity and climate multipliers of 1, the formula is 70 × 35 = 2,450 ml. It rounds that to about ten 250 ml glasses or five 500 ml bottles. These container counts are rounded; they are not additional fluid to drink. The 35 ml/kg base and the dropdown multipliers are fixed assumptions, not a measurement of hydration. A clinician’s fluid restriction or other individual advice takes precedence.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a><a href="/bmi-calculator" class="related-card">⚖️ BMI Calculator</a></div></div>
 
 <div class="faq-section">
   <h2>About the Water Intake Calculator</h2>

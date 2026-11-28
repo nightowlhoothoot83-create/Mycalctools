@@ -18,22 +18,22 @@
 <div class="tool-header">
   <div class="tool-header-icon" style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3)">📦</div>
   <h1>Digital Product Calculator</h1>
-  <p>Calculate net revenue per sale on major creator platforms with full fee breakdown.</p>
-  <div style="margin-top:10px"><span class="tag business">Gumroad / Etsy / Printify</span><span class="tag business">Creator Margins</span></div>
+  <p>Calculate net revenue per sale on major creator platforms with modelled fee breakdown.</p>
+  <div style="margin-top:10px"><span class="tag business">USD Fee Scenarios</span><span class="tag business">Creator Margins</span></div>
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Platform</label>
+<div class="field"><label for="dpPlat">Platform</label>
     <select id="dpPlat">
-      <option value="8.5,0.30">Gumroad (8.5% + $0.30)</option>
-      <option value="6.5,0.45">Etsy (6.5% + $0.20 listing + processing)</option>
-      <option value="2.9,0.30">Gumroad Paid Plan (2.9% + $0.30)</option>
-      <option value="20,0">Redbubble (~20% platform cut)</option>
+      <option value="12.9,0.80">Gumroad direct card sale (12.9% + US$0.80)</option>
+      <option value="9.5,0.45">Etsy US payment profile (9.5% + US$0.45)</option>
+      <option value="30,0">Gumroad Discover (30%, processing included)</option>
+      <option value="20,0">Illustrative 20% fee scenario</option>
     </select>
   </div>
-  <div class="field"><label>Sale Price ($)</label><input type="number" id="dpP" placeholder="29" step="0.01"></div>
-  <div class="field"><label>Cost of Goods / Production ($)</label><input type="number" id="dpCOGS" placeholder="0" step="0.01"></div>
-  <div class="field"><label>Marketing per Sale ($)</label><input type="number" id="dpMkt" placeholder="2" step="0.01"></div>
+  <div class="field"><label for="dpP">Sale Price (US$)</label><input type="number" id="dpP" placeholder="29" step="0.01"></div>
+  <div class="field"><label for="dpCOGS">Cost of Goods / Production (US$)</label><input type="number" id="dpCOGS" placeholder="0" step="0.01"></div>
+  <div class="field"><label for="dpMkt">Marketing per Sale (US$)</label><input type="number" id="dpMkt" placeholder="2" step="0.01"></div>
   <button class="btn-calc" onclick="calcDP()">Calculate Revenue</button>
 <div class="result-box business" id="dpR">
     <div class="result-value business" id="dpRVal"></div>
@@ -43,35 +43,12 @@
 
 </div>
 <div class="sidebar">
-  <div class="info-card"><h3>About</h3><p>Calculate net revenue per sale on major creator platforms with full fee breakdown.</p></div>
+  <div class="info-card"><h3>About</h3><p>Calculate net revenue per sale on major creator platforms with modelled fee breakdown.</p></div>
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate net revenue per sale on major creator platforms with full fee breakdown. This tool gives a general working estimate — useful for quick decisions, though it's worth double-checking exact figures for anything contractual or tax-related.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your figures — pricing, rate or platform details as relevant.</li>
-      <li>Select the option or platform that matches your setup.</li>
-      <li>Calculate to see the breakdown, including fees or margins where relevant.</li>
-      <li>Run a few scenarios to see which option works out best.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Pricing a product or service before listing it.</li>
-      <li>Working out your real take-home after fees and costs.</li>
-      <li>Comparing platforms or pricing structures side by side.</li>
-      <li>Sanity-checking numbers before a client quote or invoice.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/etsy-calculator" class="related-card">🛍️ Etsy Calculator</a><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the product price, platform and payment fees, production or delivery costs and marketing per sale, then calculate net revenue per sale and the fixed 10- and 50-sale illustrations.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Testing several launch prices before publishing a product.</li><li>Estimating the sales volume needed to reach a revenue target.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Traffic, refunds, taxes, advertising and conversion rates can make real results very different from a simple model.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Fee assumptions and a worked sale</h2><p>Use US dollars throughout this tool. The Etsy profile combines a 6.5% transaction fee, 3% + US$0.25 US payment-processing fee and one US$0.20 listing fee. Australian payment-processing fees and the converted listing fee differ, so this profile is not an Australian seller settlement estimate. Offsite Ads, VAT/GST on fees, currency conversion, refunds and account-specific charges are excluded.</p><p>The Gumroad direct-card scenario combines the published 10% + US$0.50 platform fee with 2.9% + US$0.30 card processing: 12.9% + US$0.80 in this model. Discover uses 30% including processing. PayPal, special pricing and high-volume discounts are not modelled. The 20% option is a hypothetical fee comparison, not a current Redbubble quotation.</p><p>For an Etsy US sale price of US$20 with no shipping and US$3 production cost, modelled fees are US$2.35 and the amount left before other costs is US$14.65. That is 73.25% of the sale price. Fixed 10- and 50-sale outputs illustrate repeated identical sales, not a sales forecast.</p><p>Checked 28 November 2026 against <a href="https://gumroad.com/help/article/66-gumroads-fees">Gumroad’s published fees</a>, <a href="https://www.etsy.com/legal/fees/">Etsy’s fee policy</a> and <a href="https://www.etsy.com/legal/etsy-payments">Etsy Payments country rates</a>. Always compare the scenario with your own transaction statement.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/etsy-calculator" class="related-card">🛍️ Etsy Calculator</a><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a></div></div>
 </div></div>
 <script>function calcDP(){
     var plat=document.getElementById('dpPlat').value.split(',');

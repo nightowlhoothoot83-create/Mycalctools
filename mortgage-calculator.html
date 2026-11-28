@@ -28,11 +28,11 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-  <div class="field"><label>Property Value ($)</label><input type="number" id="mProp" placeholder="600000"></div>
-  <div class="field"><label>Deposit / Equity ($)</label><input type="number" id="mDep" placeholder="120000"></div>
-  <div class="field"><label>Annual Interest Rate (%)</label><input type="number" id="mRate" placeholder="6.2" step="0.01"></div>
-  <div class="field"><label>Loan Term (years)</label><input type="number" id="mTerm" placeholder="30" min="1" max="40"></div>
-  <div class="field"><label>Extra Monthly Repayment ($)</label><input type="number" id="mExtra" placeholder="0" min="0"></div>
+  <div class="field"><label for="mProp">Property Value ($)</label><input type="number" id="mProp" placeholder="600000"></div>
+  <div class="field"><label for="mDep">Deposit / Equity ($)</label><input type="number" id="mDep" placeholder="120000"></div>
+  <div class="field"><label for="mRate">Annual Interest Rate (%)</label><input type="number" id="mRate" placeholder="6.2" step="0.01"></div>
+  <div class="field"><label for="mTerm">Loan Term (years)</label><input type="number" id="mTerm" placeholder="30" min="1" max="40"></div>
+  <div class="field"><label for="mExtra">Extra Monthly Repayment ($)</label><input type="number" id="mExtra" placeholder="0" min="0"></div>
   <button class="btn-calc" onclick="calcMort()">Calculate</button>
   <div class="result-box finance" id="mR">
     <div class="result-value finance" id="mRVal"></div>
@@ -48,7 +48,7 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Mortgage calculator guidance"><div class="tool-info-panel"><h2>Start with the loan, not the property price</h2><p>Subtract the cash deposit from the purchase price to estimate principal. Keep stamp duty, conveyancing, inspections and moving costs separate unless they will actually be financed.</p></div><div class="tool-info-panel"><h2>Stress-test the interest rate</h2><p>Run the same loan at the offered rate and at one or two percentage points higher. The comparison shows whether the household budget still has room if a variable rate rises.</p></div><div class="tool-info-panel"><h2>What is not modelled</h2><p>Offset accounts, redraw, lender's mortgage insurance, changing rates, package fees and extra repayments can alter the real schedule. Use the result for scenarios, then obtain a product-specific lender calculation.</p></div></section>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Mortgage calculator guidance"><div class="tool-info-panel"><h2>Start with the loan, not the property price</h2><p>Subtract the cash deposit from the purchase price to estimate principal. Keep stamp duty, conveyancing, inspections and moving costs separate unless they will actually be financed.</p></div><div class="tool-info-panel"><h2>Stress-test the interest rate</h2><p>Run the same loan at the offered rate and at one or two percentage points higher. The comparison shows whether the household budget still has room if a variable rate rises.</p></div><div class="tool-info-panel"><h2>What is not modelled</h2><p>Offset accounts, redraw, lender's mortgage insurance, changing rates and package fees can alter the real schedule. Extra repayments affect the estimated months saved here; the displayed total interest and total repayable remain the original schedule without extras. Use the result for scenarios, then obtain a product-specific lender calculation.</p></div></section>
 <div class="related-section"><h2>Related Tools</h2><div class="related-grid">
   <a href="/loan-calculator" class="related-card">💰 Loan Calculator</a>
   <a href="/australian-tax-calculator" class="related-card">🦘 AU Tax Calculator</a>

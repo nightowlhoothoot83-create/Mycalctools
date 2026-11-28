@@ -27,7 +27,7 @@
     <button class="toggle-btn active" id="ddLBtn" onclick="ddMode('lmp')">From LMP</button>
     <button class="toggle-btn" id="ddCBtn" onclick="ddMode('conception')">From Conception</button>
   </div>
-  <div class="field"><label id="ddLbl">Last Period Date</label><input type="date" id="ddDate"></div>
+  <div class="field"><label id="ddLbl" for="ddDate">Last Period Date</label><input type="date" id="ddDate"></div>
   <button class="btn-calc" onclick="calcDD()">Calculate Due Date</button>
 <div class="result-box health" id="ddR">
     <div class="result-value health" id="ddRVal"></div>
@@ -41,39 +41,16 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your estimated due date from LMP or conception date. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pregnancy-calculator" class="related-card">🤱 Pregnancy Calculator</a><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Choose whether to calculate from the last menstrual period or conception date, enter that date, then review the estimated due date and pregnancy timeline.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Getting an initial estimated due date before the first dating scan.</li><li>Comparing an LMP-based estimate with a known conception date.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Only a small proportion of babies arrive on the estimated due date; it is a reference point rather than a promise.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: compare two dating methods</h2><p>An LMP date of 1 January 2026 gives 8 October 2026 after adding 280 days. A conception date of 15 January gives the same estimate after adding 266 days. Gestational age conventionally starts about two weeks before conception, so conception mode adds those two weeks when showing the current gestational week. Dates are estimates; ultrasound and clinical history can change the dating.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/pregnancy-calculator" class="related-card">🤱 Pregnancy Calculator</a><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a></div></div>
 </div></div>
 <script>var _ddMode='lmp';
   function ddMode(m){_ddMode=m;document.getElementById('ddLBtn').className='toggle-btn'+(m==='lmp'?' active':'');document.getElementById('ddCBtn').className='toggle-btn'+(m==='conception'?' active':'');document.getElementById('ddLbl').textContent=m==='lmp'?'Last Period Date':'Conception Date';}
-  document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-60);document.getElementById('ddDate').value=d.toISOString().split('T')[0];});
+  document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-60);document.getElementById('ddDate').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');});
   function calcDD(){
-    var d=new Date(document.getElementById('ddDate').value);if(isNaN(d))return;
+    var d=new Date(document.getElementById('ddDate').value+'T00:00:00');if(isNaN(d))return;
     var due=new Date(d);due.setDate(d.getDate()+(_ddMode==='lmp'?280:266));
-    var now=new Date();var weeks=Math.floor((now-d)/86400000/7);
+    var now=new Date();var elapsed=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);var weeks=Math.floor((elapsed+(_ddMode==='conception'?14:0))/7);
     document.getElementById('ddR').className='result-box health visible';
     document.getElementById('ddRVal').textContent=due.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
     document.getElementById('ddRLbl').textContent='estimated due date';

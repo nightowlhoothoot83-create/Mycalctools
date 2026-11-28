@@ -23,9 +23,9 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Total Sales incl. GST ($)</label><input type="number" id="basSales" placeholder="55000"></div>
-  <div class="field"><label>GST-Free Sales ($)</label><input type="number" id="basFree" placeholder="0"></div>
-  <div class="field"><label>Business Purchases incl. GST ($)</label><input type="number" id="basPurch" placeholder="11000"></div>
+<div class="field"><label for="basSales">Total Sales incl. GST ($)</label><input type="number" id="basSales" placeholder="55000"></div>
+  <div class="field"><label for="basFree">GST-Free Sales ($)</label><input type="number" id="basFree" placeholder="0"></div>
+  <div class="field"><label for="basPurch">Business Purchases incl. GST ($)</label><input type="number" id="basPurch" placeholder="11000"></div>
   <button class="btn-calc" onclick="calcBAS()">Calculate BAS</button>
 <div class="result-box finance" id="basR">
     <div class="result-value finance" id="basRVal"></div>
@@ -39,8 +39,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="BAS and GST guidance"><div class="tool-info-panel"><h2>Separate taxable and GST-free sales</h2><p>Enter GST-inclusive taxable sales separately from GST-free amounts. The calculator divides eligible inclusive figures by eleven; it cannot decide whether a particular supply is taxable.</p></div><div class="tool-info-panel"><h2>Credits require a valid basis</h2><p>Not every purchase creates a full input tax credit. Private use, input-taxed supplies and missing tax invoices can change the amount claimable.</p></div><div class="tool-info-panel"><h2>Use it as a reconciliation check</h2><p>Compare the result with bookkeeping records, then lodge from the records and current ATO rules. The page does not calculate PAYG withholding, instalments or every other BAS label.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a><a href="/hecs-help-calculator" class="related-card">🎓 HECS-HELP</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="BAS and GST guidance"><div class="tool-info-panel"><h2>Separate taxable and GST-free sales</h2><p>Enter GST-inclusive taxable sales separately from GST-free amounts. The calculator divides eligible inclusive figures by eleven; it cannot decide whether a particular supply is taxable.</p></div><div class="tool-info-panel"><h2>Credits require a valid basis</h2><p>Not every purchase creates a full input tax credit. Private use, input-taxed supplies and missing tax invoices can change the amount claimable.</p></div><div class="tool-info-panel"><h2>Use it as a reconciliation check</h2><p>Compare the result with bookkeeping records, then lodge from the records and current ATO rules. The page does not calculate PAYG withholding, instalments or every other BAS label.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: reconcile GST-inclusive amounts</h2><p>For $11,000 total sales including $1,100 GST-free sales, the model treats $9,900 as taxable GST-inclusive sales. GST collected is $900. If all $2,200 of entered purchases contain creditable GST, input credits are $200 and net GST is $700. Enter only purchases eligible for the assumed one-eleventh credit; wages and GST-free purchases cannot be treated that way. PAYG and other BAS labels are outside this calculation.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a><a href="/hecs-help-calculator" class="related-card">🎓 HECS-HELP</a></div></div>
 
 <div class="faq-section">
   <h2>About the BAS &amp; GST Calculator</h2>

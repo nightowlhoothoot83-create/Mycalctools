@@ -23,8 +23,8 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Amount ($)</label><input type="number" id="payAmt" placeholder="25"></div>
-  <div class="field"><label>Pay Period</label>
+<div class="field"><label for="payAmt">Amount ($)</label><input type="number" id="payAmt" placeholder="25"></div>
+  <div class="field"><label for="payPer">Pay Period</label>
     <select id="payPer">
       <option value="hourly">Hourly</option>
       <option value="daily">Daily (8hr day)</option>
@@ -34,7 +34,7 @@
       <option value="annual">Annual</option>
     </select>
   </div>
-  <div class="field"><label>Hours per Week</label><input type="number" id="payHrs" value="38" min="1" max="168"></div>
+  <div class="field"><label for="payHrs">Hours per Week</label><input type="number" id="payHrs" value="38" min="1" max="168"></div>
   <button class="btn-calc" onclick="calcPay()">Convert Pay</button>
 <div class="result-box finance" id="payR">
     <div class="result-value finance" id="payRVal"></div>
@@ -48,8 +48,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Pay conversion guidance"><div class="tool-info-panel"><h2>Gross pay is not take-home pay</h2><p>The tool converts time periods using the hours and weeks entered. It does not automatically deduct income tax, HELP repayments, salary sacrifice or other payroll items.</p></div><div class="tool-info-panel"><h2>Use paid hours, not attendance alone</h2><p>Check whether meal breaks are unpaid and whether overtime, penalties or allowances sit outside the base rate. Include only hours paid at the rate being modelled.</p></div><div class="tool-info-panel"><h2>Comparing a salary with casual work</h2><p>Allow for paid leave, public holidays, super, predictable hours and unpaid gaps. Matching the headline annual amount does not necessarily make two arrangements equivalent.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax Calculator</a><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Pay conversion guidance"><div class="tool-info-panel"><h2>Gross pay is not take-home pay</h2><p>The tool converts time periods using the hours and weeks entered. It does not automatically deduct income tax, HELP repayments, salary sacrifice or other payroll items.</p></div><div class="tool-info-panel"><h2>Use paid hours, not attendance alone</h2><p>Check whether meal breaks are unpaid and whether overtime, penalties or allowances sit outside the base rate. Include only hours paid at the rate being modelled.</p></div><div class="tool-info-panel"><h2>Comparing a salary with casual work</h2><p>Allow for paid leave, public holidays, super, predictable hours and unpaid gaps. Matching the headline annual amount does not necessarily make two arrangements equivalent.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: compare an hourly offer</h2><p>At $30 per hour for 38 hours each week, annualised gross pay is $30 × 38 × 52 = $59,280. The monthly equivalent is $4,940. The displayed daily amount assumes an eight-hour day even when weekly hours differ. These are gross conversions, without tax, overtime, unpaid breaks or employer super added.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax Calculator</a><a href="/freelancer-calculator" class="related-card">💼 Freelancer Calculator</a></div></div>
 </div></div>
 <script>function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function calcPay(){

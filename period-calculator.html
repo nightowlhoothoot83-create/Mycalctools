@@ -23,9 +23,9 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Last Period Start Date</label><input type="date" id="perDate"></div>
-  <div class="field"><label>Cycle Length (days)</label><input type="number" id="perCycle" value="28" min="20" max="45"></div>
-  <div class="field"><label>Period Duration (days)</label><input type="number" id="perDur" value="5" min="1" max="10"></div>
+<div class="field"><label for="perDate">Last Period Start Date</label><input type="date" id="perDate"></div>
+  <div class="field"><label for="perCycle">Cycle Length (days)</label><input type="number" id="perCycle" value="28" min="20" max="45"></div>
+  <div class="field"><label for="perDur">Period Duration (days)</label><input type="number" id="perDur" value="5" min="1" max="10"></div>
   <button class="btn-calc" onclick="calcPer()">Predict Periods</button>
 <div class="result-box health" id="perR">
     <div class="result-value health" id="perRVal"></div>
@@ -39,31 +39,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Predict your next 3 period dates and fertile windows based on your cycle. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a><a href="/due-date-calculator" class="related-card">👶 Due Date</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the most recent period start date, usual cycle length and period length, then generate the next three expected cycles and fertile windows.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Estimating when the next few periods may begin.</li><li>Checking whether a planned trip or event overlaps an expected period.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Cycle length can vary, particularly with stress, illness, hormonal changes and life stage.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: planning the next three cycles</h2><p>Enter a last period start of 1 January 2026, a 28-day cycle and a 5-day duration. The projected start dates are 29 January, 26 February and 26 March, with each displayed period ending four days after its start. Ovulation dates are estimated fourteen days before each next period. Real cycles can vary; the page does not learn from cycle history or confirm pregnancy.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a><a href="/due-date-calculator" class="related-card">👶 Due Date</a></div></div>
 
 <div class="faq-section">
   <h2>About the Period Calculator</h2>
@@ -81,9 +58,9 @@
   <div class="faq-answer"><p>No. This tool is for general planning and awareness only. Cycle-based contraception (fertility awareness methods) requires careful daily tracking of multiple indicators — including basal body temperature and cervical mucus — over many months, and should be taught by a trained practitioner. Relying on predicted dates alone for contraception is not recommended and carries a high risk of unintended pregnancy.</p></div></div>
 </div>
 </div></div>
-<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-14);document.getElementById('perDate').value=d.toISOString().split('T')[0];});
+<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-14);document.getElementById('perDate').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');});
   function calcPer(){
-    var last=new Date(document.getElementById('perDate').value);
+    var last=new Date(document.getElementById('perDate').value+'T00:00:00');
     var cycle=parseFloat(document.getElementById('perCycle').value)||28;
     var dur=parseFloat(document.getElementById('perDur').value)||5;
     var rows='';var o={day:'numeric',month:'short'};

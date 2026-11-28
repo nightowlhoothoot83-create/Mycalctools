@@ -23,15 +23,15 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Item Sale Price ($)</label><input type="number" id="etsyP" placeholder="35" step="0.01"></div>
-  <div class="field"><label>Shipping Charge ($)</label><input type="number" id="etsyS" placeholder="8" step="0.01"></div>
-  <div class="field"><label>Cost of Goods / Time ($)</label><input type="number" id="etsyCOGS" placeholder="8" step="0.01"></div>
-  <div class="field"><label>Platform</label>
+<div class="field"><label for="etsyP">Item Sale Price (US$)</label><input type="number" id="etsyP" placeholder="35" step="0.01"></div>
+  <div class="field"><label for="etsyS">Shipping Charge (US$)</label><input type="number" id="etsyS" placeholder="8" step="0.01"></div>
+  <div class="field"><label for="etsyCOGS">Cost of Goods / Time (US$)</label><input type="number" id="etsyCOGS" placeholder="8" step="0.01"></div>
+  <div class="field"><label for="etsyPlat">Platform</label>
     <select id="etsyPlat">
-      <option value="etsy">Etsy estimate (transaction + listing + payment fees)</option>
-      <option value="gumroad">Gumroad (8.5% + $0.30)</option>
-      <option value="gumroadpro">Gumroad Paid Plan (2.9% + $0.30)</option>
-      <option value="redbubble">Redbubble (~20% margin)</option>
+      <option value="etsy">Etsy US payment profile (9.5% + US$0.45)</option>
+      <option value="gumroad">Gumroad direct card sale (12.9% + US$0.80)</option>
+      <option value="gumroadpro">Gumroad Discover (30%, processing included)</option>
+      <option value="redbubble">Illustrative 20% fee scenario</option>
     </select>
   </div>
   <button class="btn-calc" onclick="calcEtsy()">Calculate Profit</button>
@@ -47,31 +47,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your Etsy fees, net profit and profit margin for any product listing. This tool gives a general working estimate — useful for quick decisions, though it's worth double-checking exact figures for anything contractual or tax-related.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your figures — pricing, rate or platform details as relevant.</li>
-      <li>Select the option or platform that matches your setup.</li>
-      <li>Calculate to see the breakdown, including fees or margins where relevant.</li>
-      <li>Run a few scenarios to see which option works out best.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Pricing a product or service before listing it.</li>
-      <li>Working out your real take-home after fees and costs.</li>
-      <li>Comparing platforms or pricing structures side by side.</li>
-      <li>Sanity-checking numbers before a client quote or invoice.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/percentage-calculator" class="related-card">📊 Percentage Calculator</a><a href="/digital-product-calculator" class="related-card">📦 Digital Product</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the selling price, product and shipping costs plus applicable marketplace charges, then calculate net profit and margin before testing another price.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Testing whether a proposed selling price leaves enough margin.</li><li>Comparing profit before and after a material or shipping cost increase.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Marketplace fees, taxes, advertising charges and payment rates can change by region and account.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Fee assumptions and a worked sale</h2><p>Use US dollars throughout this tool. The Etsy profile combines a 6.5% transaction fee, 3% + US$0.25 US payment-processing fee and one US$0.20 listing fee. Australian payment-processing fees and the converted listing fee differ, so this profile is not an Australian seller settlement estimate. Offsite Ads, VAT/GST on fees, currency conversion, refunds and account-specific charges are excluded.</p><p>The Gumroad direct-card scenario combines the published 10% + US$0.50 platform fee with 2.9% + US$0.30 card processing: 12.9% + US$0.80 in this model. Discover uses 30% including processing. PayPal, special pricing and high-volume discounts are not modelled. The 20% option is a hypothetical fee comparison, not a current Redbubble quotation.</p><p>For an Etsy US sale price of US$20 with no shipping and US$3 production cost, modelled fees are US$2.35 and the amount left before other costs is US$14.65. That is 73.25% of the sale price. Fixed 10- and 50-sale outputs illustrate repeated identical sales, not a sales forecast.</p><p>Checked 28 November 2026 against <a href="https://gumroad.com/help/article/66-gumroads-fees">Gumroad’s published fees</a>, <a href="https://www.etsy.com/legal/fees/">Etsy’s fee policy</a> and <a href="https://www.etsy.com/legal/etsy-payments">Etsy Payments country rates</a>. Always compare the scenario with your own transaction statement.</p><p>Shipping is treated as a pass-through: the entered shipping charge is assumed to equal the actual postage cost, so it cancels out of profit while still attracting percentage fees. If those amounts differ, this model cannot calculate that difference. Include packaging and labour in Cost of Goods / Time, and compare with your actual shipping expense separately.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/percentage-calculator" class="related-card">📊 Percentage Calculator</a><a href="/digital-product-calculator" class="related-card">📦 Digital Product</a></div></div>
 </div></div>
 <script>function calcEtsy(){
     var price=parseFloat(document.getElementById('etsyP').value)||0;
@@ -80,14 +57,14 @@
     var plat=document.getElementById('etsyPlat').value;
     var fees=0;
     if(plat==='etsy') fees=0.20+(price+ship)*0.065+(price+ship)*0.03+0.25;
-    else if(plat==='gumroad') fees=(price+ship)*0.085+0.30;
-    else if(plat==='gumroadpro') fees=(price+ship)*0.029+0.30;
+    else if(plat==='gumroad') fees=(price+ship)*0.129+0.80;
+    else if(plat==='gumroadpro') fees=(price+ship)*0.30;
     else fees=(price+ship)*0.20;
     var profit=price-cogs-fees;
     var margin=price>0?profit/price*100:0;
     document.getElementById('etsyR').className='result-box business visible';
     document.getElementById('etsyRVal').textContent='$'+profit.toFixed(2);
-    document.getElementById('etsyRLbl').textContent='net profit per sale';
+    document.getElementById('etsyRLbl').textContent='estimated amount left per sale';
     document.getElementById('etsyRGrid').innerHTML=
       '<div class="result-item"><div class="result-item-label">Sale Price</div><div class="result-item-value">$'+price.toFixed(2)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Platform Fees</div><div class="result-item-value">$'+fees.toFixed(2)+'</div></div>'+

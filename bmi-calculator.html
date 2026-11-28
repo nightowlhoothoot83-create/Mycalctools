@@ -5,14 +5,14 @@
       <button class="toggle-btn" id="bmiImperialBtn" onclick="bmiSetUnit('imperial')">Imperial (lb/ft)</button>
     </div>
     <div id="bmiMetric">
-      <div class="field"><label>Weight (kg)</label><input type="number" id="bmiKg" placeholder="70" min="1" max="500"></div>
-      <div class="field"><label>Height (cm)</label><input type="number" id="bmiCm" placeholder="175" min="50" max="250"></div>
+      <div class="field"><label for="bmiKg">Weight (kg)</label><input type="number" id="bmiKg" placeholder="70" min="1" max="500"></div>
+      <div class="field"><label for="bmiCm">Height (cm)</label><input type="number" id="bmiCm" placeholder="175" min="50" max="250"></div>
     </div>
     <div id="bmiImperial" style="display:none">
-      <div class="field"><label>Weight (lbs)</label><input type="number" id="bmiLb" placeholder="154" min="1" max="1100"></div>
+      <div class="field"><label for="bmiLb">Weight (lbs)</label><input type="number" id="bmiLb" placeholder="154" min="1" max="1100"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div class="field"><label>Height (ft)</label><input type="number" id="bmiFt" placeholder="5" min="1" max="8"></div>
-        <div class="field"><label>Height (in)</label><input type="number" id="bmiIn" placeholder="9" min="0" max="11"></div>
+        <div class="field"><label for="bmiFt">Height (ft)</label><input type="number" id="bmiFt" placeholder="5" min="1" max="8"></div>
+        <div class="field"><label for="bmiIn">Height (in)</label><input type="number" id="bmiIn" placeholder="9" min="0" max="11"></div>
       </div>
     </div>
     <button class="btn-calc" onclick="calcBMI()">Calculate BMI</button>
@@ -25,30 +25,7 @@
   <img src="/assets/bmi-range-guide.svg" alt="BMI range guide showing underweight below 18.5, healthy weight 18.5 to 24.9, overweight 25 to 29.9, and obesity 30 and above" width="1200" height="520" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:20px">
   <figcaption style="margin-top:10px;color:#8b93b0;font-size:0.9rem;line-height:1.5">Use the chart as a quick reference for the calculator result. BMI is a screening measure and does not account for factors such as muscle mass, pregnancy, age, ethnicity, or individual health history.</figcaption>
 </figure>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your Body Mass Index using the WHO standard. Supports metric (kg/cm) and imperial (lb/ft+in). This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter height and weight, choose metric or imperial units, then calculate to see the BMI value and the range it falls within.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Checking an adult BMI from metric or imperial measurements.</li><li>Seeing how a change in weight would move the BMI result while height stays the same.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>BMI does not measure body fat, muscle mass or fat distribution, so athletic builds and some population groups may be poorly represented.</p></div></section>
 <div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/calorie-calculator" class="related-card"><span>&#128293;</span>Calorie Calculator</a><a href="/water-intake-calculator" class="related-card"><span>&#128167;</span>Water Intake</a><a href="/period-calculator" class="related-card"><span>&#128208;</span>Period Calculator</a></div></div><div class="faq-section"><h2>Frequently Asked Questions</h2><div class="faq-item"><button class="faq-question">What is a healthy BMI? <span class="faq-chevron">&#9660;</span></button><div class="faq-answer"><p>WHO classifies BMI 18.5–24.9 as healthy weight. Under 18.5 is underweight, 25–29.9 is overweight, 30+ is obese.</p></div></div><div class="faq-item"><button class="faq-question">Is BMI accurate? <span class="faq-chevron">&#9660;</span></button><div class="faq-answer"><p>BMI is a useful screening tool but does not account for muscle mass, age, or ethnicity. Consult a doctor for a full health assessment.</p></div></div><div class="faq-item"><button class="faq-question">What units does this use? <span class="faq-chevron">&#9660;</span></button><div class="faq-answer"><p>You can switch between metric (kg, cm) and imperial (lbs, ft/in) using the toggle above.</p></div></div></div></div></div><script>var bmiUnit='metric';
     function bmiSetUnit(u){
       bmiUnit=u;

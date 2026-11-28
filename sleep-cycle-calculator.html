@@ -27,8 +27,8 @@
     <button class="toggle-btn active" id="slpWakeBtn" onclick="slpSetMode('wake')">I want to wake at...</button>
     <button class="toggle-btn" id="slpBedBtn" onclick="slpSetMode('bed')">I want to sleep at...</button>
   </div>
-  <div class="field"><label id="slpTimeLabel">Wake-up Time</label><input type="time" id="slpTime" value="07:00"></div>
-  <div class="field"><label>Minutes to fall asleep</label><input type="number" id="slpFall" value="15" min="5" max="60"></div>
+  <div class="field"><label id="slpTimeLabel" for="slpTime">Wake-up Time</label><input type="time" id="slpTime" value="07:00"></div>
+  <div class="field"><label for="slpFall">Minutes to fall asleep</label><input type="number" id="slpFall" value="15" min="5" max="60"></div>
   <button class="btn-calc" onclick="calcSleep()">Find Best Times</button>
   <div class="result-box health" id="slpR" style="display:none"><div id="slpTimes"></div></div>
 <div class="result-box health" id="slpR">
@@ -43,31 +43,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate the best times to wake up or go to sleep based on 90-minute sleep cycles. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/water-intake-calculator" class="related-card">💧 Water Intake</a><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Choose whether you are planning a bedtime or wake-up time, enter the target time, then compare the suggested sleep-cycle options.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Finding several possible bedtimes before an early start.</li><li>Comparing wake-up times after a late night.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Sleep cycles vary in length and the calculator cannot know when you actually fall asleep.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: work backwards from 7 am</h2><p>With a 7:00 am wake-up target and 15 minutes to fall asleep, five assumed 90-minute cycles give a suggested bedtime of 11:15 pm the previous night. Four cycles give 12:45 am. These are clock calculations under a fixed cycle assumption, not a measurement of your sleep stages or a guarantee that a shorter night meets your needs.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/water-intake-calculator" class="related-card">💧 Water Intake</a><a href="/calorie-calculator" class="related-card">🔥 Calorie Calculator</a></div></div>
 </div></div>
 <script>var slpMode='wake';
   function slpSetMode(m){slpMode=m;document.getElementById('slpWakeBtn').className='toggle-btn'+(m==='wake'?' active':'');document.getElementById('slpBedBtn').className='toggle-btn'+(m==='bed'?' active':'');document.getElementById('slpTimeLabel').textContent=m==='wake'?'Wake-up Time':'Bedtime';}

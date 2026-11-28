@@ -23,7 +23,7 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Last Menstrual Period (LMP)</label><input type="date" id="pregLMP"></div>
+<div class="field"><label for="pregLMP">Last Menstrual Period (LMP)</label><input type="date" id="pregLMP"></div>
   <button class="btn-calc" onclick="calcPreg()">Calculate Week</button>
 <div class="result-box health" id="pregR">
     <div class="result-value health" id="pregRVal"></div>
@@ -37,41 +37,18 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Calculate your current pregnancy week, trimester and key milestones from your LMP date. This tool gives a general estimate based on standard health formulas — it's a starting point for understanding your numbers, not a diagnosis or medical advice.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your details into the fields above — the calculator updates instantly as you type.</li>
-      <li>Double-check units (metric or imperial) match what you're entering.</li>
-      <li>Press calculate to see your result and any relevant health ranges.</li>
-      <li>Re-run with different numbers to see how changes affect the outcome.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Getting a quick estimate before a doctor's appointment.</li>
-      <li>Tracking changes over time as your circumstances change.</li>
-      <li>Understanding what a result actually means in practical terms.</li>
-      <li>Comparing your numbers against general health guidelines.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/due-date-calculator" class="related-card">👶 Due Date Calculator</a><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the first day of the last menstrual period and calculate to see the estimated pregnancy week, trimester and milestone dates.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Checking approximately how many weeks pregnant you are between appointments.</li><li>Converting a due-date timeline into weeks and trimesters for personal planning.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Pregnancy dating can change after ultrasound assessment or clinical review.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Calendar dating example</h2><p>An LMP of 1 January 2026 gives an estimated due date of 8 October 2026 using 280 days. On 12 March, the elapsed interval is 70 days, or 10 completed weeks. This model assumes a conventional LMP-based timeline and does not adjust for cycle length, IVF transfer dates or an ultrasound assessment.</p><p>The displayed trimester boundaries are 14 and 28 weeks. Early term starts at 37 weeks, while full term starts at 39 weeks under <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2013/11/definition-of-term-pregnancy">ACOG’s term definitions</a>. Timeline labels are calendar reference points, not confirmation that a developmental event has happened.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/due-date-calculator" class="related-card">👶 Due Date Calculator</a><a href="/ovulation-calculator" class="related-card">🌸 Ovulation Calculator</a></div></div>
 </div></div>
-<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-70);document.getElementById('pregLMP').value=d.toISOString().split('T')[0];});
+<script>document.addEventListener('DOMContentLoaded',function(){var d=new Date();d.setDate(d.getDate()-70);document.getElementById('pregLMP').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');});
   function calcPreg(){
-    var lmp=new Date(document.getElementById('pregLMP').value);if(isNaN(lmp))return;
+    var lmp=new Date(document.getElementById('pregLMP').value+'T00:00:00');if(isNaN(lmp))return;
     var now=new Date();
-    var days=Math.floor((now-lmp)/86400000);
+    var days=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(lmp.getFullYear(),lmp.getMonth(),lmp.getDate()))/86400000);
     var weeks=Math.floor(days/7);var extra=days%7;
     var due=new Date(lmp);due.setDate(due.getDate()+280);
-    var tri=weeks<13?'First':weeks<27?'Second':'Third';
-    var ms=[{w:4,m:'Implantation complete'},{w:8,m:'Heartbeat detectable'},{w:12,m:'End of first trimester'},{w:20,m:'Anatomy scan'},{w:24,m:'Viability milestone'},{w:28,m:'Third trimester begins'},{w:37,m:'Full term'},{w:40,m:'Due date'}];
+    var tri=weeks<14?'First':weeks<28?'Second':'Third';
+    var ms=[{w:14,m:'Second trimester begins'},{w:20,m:'Mid-pregnancy planning point'},{w:28,m:'Third trimester begins'},{w:37,m:'Early term begins'},{w:39,m:'Full term begins'},{w:40,m:'Estimated due date'}];
     var next=ms.find(function(m){return m.w>weeks;});
     document.getElementById('pregR').className='result-box health visible';
     document.getElementById('pregRVal').textContent='Week '+weeks;

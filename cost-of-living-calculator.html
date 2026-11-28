@@ -23,16 +23,16 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Weekly Income ($)</label><input type="number" id="colInc" placeholder="1500"></div>
+<div class="field"><label for="colInc">Weekly Income ($)</label><input type="number" id="colInc" placeholder="1500"></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div class="field"><label>Rent/Mortgage</label><input type="number" id="colRent" placeholder="450"></div>
-    <div class="field"><label>Groceries</label><input type="number" id="colGroc" placeholder="150"></div>
-    <div class="field"><label>Transport</label><input type="number" id="colTrans" placeholder="80"></div>
-    <div class="field"><label>Utilities</label><input type="number" id="colUtil" placeholder="50"></div>
-    <div class="field"><label>Insurance</label><input type="number" id="colIns" placeholder="40"></div>
-    <div class="field"><label>Subscriptions</label><input type="number" id="colSubs" placeholder="30"></div>
-    <div class="field"><label>Dining Out</label><input type="number" id="colDine" placeholder="60"></div>
-    <div class="field"><label>Health</label><input type="number" id="colHlt" placeholder="30"></div>
+    <div class="field"><label for="colRent">Rent/Mortgage</label><input type="number" id="colRent" placeholder="450"></div>
+    <div class="field"><label for="colGroc">Groceries</label><input type="number" id="colGroc" placeholder="150"></div>
+    <div class="field"><label for="colTrans">Transport</label><input type="number" id="colTrans" placeholder="80"></div>
+    <div class="field"><label for="colUtil">Utilities</label><input type="number" id="colUtil" placeholder="50"></div>
+    <div class="field"><label for="colIns">Insurance</label><input type="number" id="colIns" placeholder="40"></div>
+    <div class="field"><label for="colSubs">Subscriptions</label><input type="number" id="colSubs" placeholder="30"></div>
+    <div class="field"><label for="colDine">Dining Out</label><input type="number" id="colDine" placeholder="60"></div>
+    <div class="field"><label for="colHlt">Health</label><input type="number" id="colHlt" placeholder="30"></div>
   </div>
   <button class="btn-calc" onclick="calcCOL()">Calculate Budget</button>
 <div class="result-box finance" id="colR">
@@ -47,8 +47,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Cost of living guidance"><div class="tool-info-panel"><h2>Use actual transactions where possible</h2><p>Review several months of bank and card activity so annual bills, irregular medical costs and seasonal electricity use are not lost in a single “typical month”.</p></div><div class="tool-info-panel"><h2>Compare places on the same basis</h2><p>When testing a move, change only costs that genuinely differ—rent, transport, insurance, utilities and childcare—while keeping unchanged household spending consistent.</p></div><div class="tool-info-panel"><h2>Leave room for variability</h2><p>The result is a planning budget, not a prediction. Add a buffer for price changes and one-off costs, and do not count savings as disposable income until essential bills are covered.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/rent-calculator" class="related-card">🏘️ Rent Calculator</a><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Cost of living guidance"><div class="tool-info-panel"><h2>Use actual transactions where possible</h2><p>Review several months of bank and card activity so annual bills, irregular medical costs and seasonal electricity use are not lost in a single “typical month”.</p></div><div class="tool-info-panel"><h2>Compare places on the same basis</h2><p>When testing a move, change only costs that genuinely differ—rent, transport, insurance, utilities and childcare—while keeping unchanged household spending consistent.</p></div><div class="tool-info-panel"><h2>Leave room for variability</h2><p>The result is a planning budget, not a prediction. Add a buffer for price changes and one-off costs, and do not count savings as disposable income until essential bills are covered.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: turn a monthly bill into a weekly budget</h2><p>A $120 monthly phone and internet cost is $120 × 12 ÷ 52 = $27.69 per week. Enter weekly amounts across the expense fields. With $1,000 weekly income and $750 total weekly expenses, $250 remains before any omitted costs. Add annual insurance, repairs and other irregular costs as weekly provisions so that the apparent surplus is not overstated.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/rent-calculator" class="related-card">🏘️ Rent Calculator</a><a href="/australian-tax-calculator" class="related-card">🦘 AU Tax</a></div></div>
 
 <div class="faq-section">
   <h2>About the Cost of Living Calculator</h2>

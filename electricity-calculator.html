@@ -23,10 +23,10 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Appliance Wattage (W)</label><input type="number" id="elW" placeholder="1200"></div>
-  <div class="field"><label>Hours per Day</label><input type="number" id="elH" placeholder="3" step="0.5"></div>
-  <div class="field"><label>Days per Week</label><input type="number" id="elD" placeholder="7" min="1" max="7"></div>
-  <div class="field"><label>Rate (c/kWh) — AU average ~30c</label><input type="number" id="elR" placeholder="30" step="0.1"></div>
+<div class="field"><label for="elW">Appliance Wattage (W)</label><input type="number" id="elW" placeholder="1200"></div>
+  <div class="field"><label for="elH">Hours per Day</label><input type="number" id="elH" placeholder="3" step="0.5"></div>
+  <div class="field"><label for="elD">Days per Week</label><input type="number" id="elD" placeholder="7" min="1" max="7"></div>
+  <div class="field"><label for="elR">Rate (c/kWh) — AU average ~30c</label><input type="number" id="elR" placeholder="30" step="0.1"></div>
   <button class="btn-calc" onclick="calcElec()">Calculate Cost</button>
 <div class="result-box finance" id="elRes">
     <div class="result-value finance" id="elResVal"></div>
@@ -44,8 +44,8 @@
   <img src="/assets/electricity-running-cost-guide.svg" alt="Diagram showing how appliance wattage, hours used, days per week and electricity tariff combine to estimate daily, weekly, monthly and annual running cost." width="900" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:18px">
   <figcaption style="margin-top:8px;color:#8b93b0;font-size:0.9rem">Use the wattage label on your appliance and the tariff from your latest electricity bill for a more useful estimate.</figcaption>
 </figure>
-<section class="tool-info-section" aria-label="Electricity cost guidance"><div class="tool-info-panel"><h2>Read watts from the appliance label</h2><p>Use measured power where available. A rated maximum may overstate normal use for cycling appliances such as fridges, pumps and air conditioners.</p></div><div class="tool-info-panel"><h2>Use the correct tariff</h2><p>Enter the usage charge in dollars per kilowatt-hour. Daily supply charges, controlled-load rates, demand charges and solar credits are separate unless the calculator explicitly includes them.</p></div><div class="tool-info-panel"><h2>Good comparison example</h2><p>Compare a 2,400 W heater for two hours with a 900 W heater for a longer period. Energy use depends on both power and running time, not wattage alone.</p></div></section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a></div></div>
+<section class="tool-info-section" data-adg-unique-info="true" aria-label="Electricity cost guidance"><div class="tool-info-panel"><h2>Read watts from the appliance label</h2><p>Use measured power where available. A rated maximum may overstate normal use for cycling appliances such as fridges, pumps and air conditioners.</p></div><div class="tool-info-panel"><h2>Use the correct tariff</h2><p>Enter the usage charge in dollars per kilowatt-hour. Daily supply charges, controlled-load rates, demand charges and solar credits are separate unless the calculator explicitly includes them.</p></div><div class="tool-info-panel"><h2>Good comparison example</h2><p>Compare a 2,400 W heater for two hours with a 900 W heater for a longer period. Energy use depends on both power and running time, not wattage alone.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: running a 2 kW heater</h2><p>Enter 2,000 W, 3 hours a day, 7 days a week and 30 cents/kWh. Energy use is 2 × 3 = 6 kWh a day and the cost is $1.80 a day or $12.60 a week. The monthly figure uses 52 weeks ÷ 12, and the annual figure uses 52 weeks. If you use it only 5 days a week, the daily result is the average across all 7 days, not the cost on a day when it runs. A thermostat can reduce actual energy use below continuous rated power.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/solar-calculator" class="related-card">☀️ Solar Calculator</a><a href="/rainwater-calculator" class="related-card">🌧️ Rainwater</a></div></div>
 
 <div class="faq-section">
   <h2>About the Electricity Cost Calculator</h2>
@@ -66,8 +66,8 @@
 <script>function calcElec(){
     var w=parseFloat(document.getElementById('elW').value)||0;
     var h=parseFloat(document.getElementById('elH').value)||0;
-    var d=parseFloat(document.getElementById('elD').value)||7;
-    var r=parseFloat(document.getElementById('elR').value)||30;
+    var d=document.getElementById('elD').value.trim()===''?7:Number(document.getElementById('elD').value);
+    var r=document.getElementById('elR').value.trim()===''?30:Number(document.getElementById('elR').value);
     var kwhDay=w/1000*h*(d/7);
     var cDay=kwhDay*r/100;
     var cWeek=kwhDay*7*r/100;

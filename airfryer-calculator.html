@@ -27,9 +27,9 @@
     <button class="toggle-btn active" id="afCBtn" onclick="afUnit('c')">Celsius</button>
     <button class="toggle-btn" id="afFBtn" onclick="afUnit('f')">Fahrenheit</button>
   </div>
-  <div class="field"><label>Oven Temperature</label><input type="number" id="afTemp" placeholder="200"></div>
-  <div class="field"><label>Oven Cooking Time (mins)</label><input type="number" id="afTime" placeholder="30" min="1"></div>
-  <div class="field"><label>Food Type</label>
+  <div class="field"><label for="afTemp">Oven Temperature</label><input type="number" id="afTemp" placeholder="200"></div>
+  <div class="field"><label for="afTime">Oven Cooking Time (mins)</label><input type="number" id="afTime" placeholder="30" min="1"></div>
+  <div class="field"><label for="afFood">Food Type</label>
     <select id="afFood">
       <option value="0.9,0.75">Chicken pieces</option>
       <option value="0.9,0.8">Vegetables</option>
@@ -53,31 +53,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Convert oven temperature and cooking time to air fryer settings for perfect results. This tool is built for quick, practical use in the kitchen — no account, no fuss, just a fast conversion or calculation when you need one.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter your quantities, sizes or timings into the fields.</li>
-      <li>Select the unit or option that matches what you're working with.</li>
-      <li>Calculate to get your converted amount or adjusted timing.</li>
-      <li>Tweak the numbers if you're scaling a recipe up or down.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Scaling a recipe up or down for a different number of servings.</li>
-      <li>Converting between units when a recipe uses ones you don't have measures for.</li>
-      <li>Getting cooking times right for different appliances or ingredient sizes.</li>
-      <li>Double-checking a substitution or conversion mid-recipe.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/boiled-egg-calculator" class="related-card">🥚 Boiled Egg Calculator</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter the oven temperature and cooking time from the original recipe, then calculate the suggested air-fryer temperature and earlier check time.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Adapting a packet or recipe written for a conventional oven.</li><li>Comparing suggested air-fryer time before cooking a smaller portion.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Air fryers vary by basket size, wattage and airflow, so food should be checked before the calculated finish time.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: a vegetable tray bake</h2><p>Choose Vegetables with an oven setting of 200°C for 30 minutes. This tool uses 90% of the Celsius temperature and 80% of the time, giving 180°C and 24 minutes. The equivalent 392°F input gives 356°F, the same physical temperature. These fixed reductions are starting points; check the food before the estimated finish, and follow the appliance instructions.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/boiled-egg-calculator" class="related-card">🥚 Boiled Egg Calculator</a></div></div>
 </div></div>
 <script>var _afU='c';
   function afUnit(u){_afU=u;document.getElementById('afCBtn').className='toggle-btn'+(u==='c'?' active':'');document.getElementById('afFBtn').className='toggle-btn'+(u==='f'?' active':'');}
@@ -85,7 +62,9 @@
     var temp=parseFloat(document.getElementById('afTemp').value)||0;
     var time=parseFloat(document.getElementById('afTime').value)||0;
     var food=document.getElementById('afFood').value.split(',');
-    var afTemp=Math.round(temp*parseFloat(food[0]));
+    var celsius=_afU==='f'?(temp-32)*5/9:temp;
+    var adjusted=celsius*parseFloat(food[0]);
+    var afTemp=Math.round(_afU==='f'?adjusted*9/5+32:adjusted);
     var afTime=Math.round(time*parseFloat(food[1]));
     document.getElementById('afR').className='result-box kitchen visible';
     document.getElementById('afRVal').textContent=afTemp+(_afU==='c'?'°C':'°F');

@@ -18,15 +18,15 @@
 <div class="tool-header">
   <div class="tool-header-icon" style="background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.3)">🛡️</div>
   <h1>Insurance Coverage Calculator</h1>
-  <p>Estimate your recommended insurance coverage for life, income protection and home.</p>
-  <div style="margin-top:10px"><span class="tag finance">Life / Car / Home</span><span class="tag finance">Coverage Guide</span></div>
+  <p>Estimate your illustrative cover amounts for life, income protection and home.</p>
+  <div style="margin-top:10px"><span class="tag finance">Life / Income / Home</span><span class="tag finance">Coverage Guide</span></div>
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label>Annual Income ($)</label><input type="number" id="insInc" placeholder="80000"></div>
-  <div class="field"><label>Outstanding Debts ($)</label><input type="number" id="insDebt" placeholder="300000"></div>
-  <div class="field"><label>Number of Dependants</label><input type="number" id="insDep" placeholder="2" min="0" max="20"></div>
-  <div class="field"><label>Home Value ($)</label><input type="number" id="insHome" placeholder="600000"></div>
+<div class="field"><label for="insInc">Annual Income ($)</label><input type="number" id="insInc" placeholder="80000"></div>
+  <div class="field"><label for="insDebt">Outstanding Debts ($)</label><input type="number" id="insDebt" placeholder="300000"></div>
+  <div class="field"><label for="insDep">Number of Dependants</label><input type="number" id="insDep" placeholder="2" min="0" max="20"></div>
+  <div class="field"><label for="insHome">Home Value ($)</label><input type="number" id="insHome" placeholder="600000"></div>
   <button class="btn-calc" onclick="calcIns()">Estimate Coverage</button>
 <div class="result-box finance" id="insR">
     <div class="result-value finance" id="insRVal"></div>
@@ -36,27 +36,14 @@
 
 </div>
 <div class="sidebar">
-  <div class="info-card"><h3>About</h3><p>Estimate your recommended insurance coverage for life, income protection and home.</p></div>
+  <div class="info-card"><h3>About</h3><p>Estimate your illustrative cover amounts for life, income protection and home.</p></div>
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Insurance comparison guidance"><div class="tool-info-panel"><h2>Compare the same cover</h2><p>A lower premium is not a saving if the excess is higher, exclusions are broader or benefit limits are lower. Enter comparable policies before judging the difference.</p></div><div class="tool-info-panel"><h2>Model the excess separately</h2><p>Consider the annual premium and what would be payable during a realistic claim. A high excess can reduce the premium while shifting more short-term risk to the household.</p></div><div class="tool-info-panel"><h2>Read the product documents</h2><p>This tool compares entered costs only. Waiting periods, definitions, exclusions, sub-limits and eligibility must be checked in the insurer's current product disclosure information.</p></div></section>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter annual income, outstanding debts, dependants and home value. The result shows fixed illustrative cover formulas, not premiums or a personalised insurance assessment.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Seeing how the fixed income and debt assumptions change a life-cover illustration.</li><li>Preparing questions about existing cover, dependants and rebuilding costs before seeking advice.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>The life formula is ten times income plus debts plus $50,000 per dependant. Income protection is illustrated at 70% of annual income, and home cover at 80% of entered home value. These arbitrary planning assumptions do not establish suitable cover. Property market value is not a rebuilding estimate.</p></div></section>
 <div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/mortgage-calculator" class="related-card">🏠 Mortgage Calculator</a><a href="/loan-calculator" class="related-card">💰 Loan Calculator</a></div></div>
 
-<div class="faq-section">
-  <h2>About the Insurance Calculator</h2>
-  <p>This insurance calculator helps estimate how much cover you might need and compare indicative annual premiums across common types of insurance — including life insurance, income protection, and home and contents insurance. It is designed as a planning tool to give you a starting point before speaking with an insurance broker or adviser.</p>
-  <h3 style="margin-top:20px;font-size:1.05rem">How to Use It</h3>
-  <ol style="padding-left:1.2em;line-height:1.9">
-    <li>Select the type of insurance you want to estimate cover for.</li>
-    <li>Enter your relevant details — income, age, property value, or other inputs as prompted.</li>
-    <li>Review the indicative cover amount and premium range.</li>
-    <li>Use the result as a reference point when comparing quotes from insurers or speaking with a broker.</li>
-  </ol>
-  <h3 style="margin-top:20px;font-size:1.05rem">Key Insurance Considerations for Australians</h3>
-  <p>In Australia, some insurance types are mandatory — Compulsory Third Party (CTP) insurance for vehicles, for example — while others are optional but strongly recommended. Life insurance can be held inside your superannuation fund at group rates, which is often significantly cheaper than retail policies. Income protection insurance covers up to 70% of your gross income if you are unable to work due to illness or injury. Home and contents insurance is not legally required but is strongly advisable for homeowners. Always compare multiple quotes and read the Product Disclosure Statement (PDS) before purchasing any insurance policy.</p>
-  <div class="faq-item" style="margin-top:20px"><button class="faq-question">Is this a real insurance quote? <span class="faq-chevron">&#9660;</span></button>
-  <div class="faq-answer"><p>No. The figures produced by this tool are indicative estimates only, based on general assumptions. Actual insurance premiums depend on many individual factors including age, health history, claims history, property location, and the specific policy terms. Contact a licensed insurance broker or compare policies directly on comparison sites such as Canstar or iSelect for accurate quotes.</p></div></div>
+<div class="faq-section"><h2>How the insurance illustration is calculated</h2><p>Life cover is annual income × 10, plus outstanding debts, plus $50,000 per dependant. The other outputs are 70% of annual income for an income-protection illustration and 80% of entered home value for a home-cover illustration. No premium, insurer quote, eligibility check or personalised recommendation is calculated.</p><h3>Worked example</h3><p>Income of $80,000, debts of $300,000 and two dependants produce $1,200,000 illustrative life cover: $800,000 + $300,000 + $100,000. The annual income illustration is $56,000. A $600,000 home value produces $480,000 under the fixed formula, but that amount must not be treated as an adequate rebuilding sum.</p><h3>Use it to prepare questions, not buy a policy</h3><p>Actual cover needs depend on assets, existing insurance, ongoing spending, benefit periods, waiting periods, exclusions and household circumstances. A home market value includes land and is not a replacement-cost assessment. Obtain a rebuilding estimate and check policy terms before choosing cover. This page cannot compare premiums or excesses because it has no inputs for those values.</p>
 </div>
 </div></div>
 <script>function fmt(n){return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
@@ -70,7 +57,7 @@
     var homeIns=home*0.8;
     document.getElementById('insR').className='result-box finance visible';
     document.getElementById('insRVal').textContent='$'+fmt(life);
-    document.getElementById('insRLbl').textContent='recommended life cover';
+    document.getElementById('insRLbl').textContent='illustrative life cover';
     document.getElementById('insRGrid').innerHTML=
       '<div class="result-item"><div class="result-item-label">Life Insurance</div><div class="result-item-value">$'+fmt(life)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Income Protection</div><div class="result-item-value">$'+fmt(incProt)+'/yr</div></div>'+

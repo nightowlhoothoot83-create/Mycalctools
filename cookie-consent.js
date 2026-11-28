@@ -83,6 +83,7 @@
     declineBtn.addEventListener('click', function () {
       setConsent('declined');
       hideBanner();
+      if(document.querySelector('script[data-consent-adsense]')) window.location.reload();
     });
 
     btns.appendChild(acceptBtn);

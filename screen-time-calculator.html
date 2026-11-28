@@ -2,13 +2,13 @@
 <script src="/cookie-consent.js"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Screen Time Calculator — Daily & Weekly Usage Tracker | MyCalcTools</title>
-<meta name="description" content="Track your daily and weekly screen time across all devices and compare to healthy guidelines.">
+<meta name="description" content="Add your daily device hours and estimate a weekly total across all devices and compare to healthy guidelines.">
 <link rel="canonical" href="https://mycalctools.net/screen-time-calculator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-adsense-account" content="ca-pub-1904958390525375">
 <link rel="stylesheet" href="/style.css">
 
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Screen Time Calculator \u2014 Daily & Weekly Usage Tracker","description":"Track your daily and weekly screen time across all devices and compare to healthy guidelines.","url":"https://mycalctools.net/screen-time-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://ascensiondigitalgroup.com/#org"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyCalcTools","item":"https://mycalctools.net/"},{"@type":"ListItem","position":2,"name":"Screen Time Calculator \u2014 Daily & Weekly Usage Tracker","item":"https://mycalctools.net/screen-time-calculator"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Screen Time Calculator \u2014 Daily & Weekly Usage Tracker","description":"Add your daily device hours and estimate a weekly total across all devices and compare to healthy guidelines.","url":"https://mycalctools.net/screen-time-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@id":"https://ascensiondigitalgroup.com/#org"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MyCalcTools","item":"https://mycalctools.net/"},{"@type":"ListItem","position":2,"name":"Screen Time Calculator \u2014 Daily & Weekly Usage Tracker","item":"https://mycalctools.net/screen-time-calculator"}]}]</script>
 </head><body>
 <div id="brand-strip"></div><div id="nav"></div>
 
@@ -24,10 +24,10 @@
 <div class="tool-layout">
 <div class="calc-card">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div class="field"><label>📱 Phone (hrs/day)</label><input type="number" id="stPhone" placeholder="4" step="0.5"></div>
-    <div class="field"><label>📺 TV (hrs/day)</label><input type="number" id="stTV" placeholder="2" step="0.5"></div>
-    <div class="field"><label>💻 Computer (hrs/day)</label><input type="number" id="stPC" placeholder="8" step="0.5"></div>
-    <div class="field"><label>📱 Tablet (hrs/day)</label><input type="number" id="stTab" placeholder="1" step="0.5"></div>
+    <div class="field"><label for="stPhone">📱 Phone (hrs/day)</label><input type="number" id="stPhone" placeholder="4" step="0.5"></div>
+    <div class="field"><label for="stTV">📺 TV (hrs/day)</label><input type="number" id="stTV" placeholder="2" step="0.5"></div>
+    <div class="field"><label for="stPC">💻 Computer (hrs/day)</label><input type="number" id="stPC" placeholder="8" step="0.5"></div>
+    <div class="field"><label for="stTab">📱 Tablet (hrs/day)</label><input type="number" id="stTab" placeholder="1" step="0.5"></div>
   </div>
   <button class="btn-calc" onclick="calcST()">Calculate</button>
 <div class="result-box lifestyle" id="stR">
@@ -42,31 +42,8 @@
 
 </div>
 </div>
-<section class="tool-info-section" aria-label="Tool information">
-  <div class="tool-info-panel">
-    <h2>About this tool</h2>
-    <p>Track your daily screen time across all devices and compare to healthy guidelines. This tool is designed to give you a quick, clear answer without any sign-up or extra steps involved.</p>
-  </div>
-  <div class="tool-info-panel">
-    <h2>How to use it</h2>
-    <ol>
-      <li>Enter the dates, amounts or details the calculator asks for.</li>
-      <li>Pick the option that matches your specific situation.</li>
-      <li>Calculate to see your result laid out clearly.</li>
-      <li>Adjust and recalculate to compare a few different options.</li>
-    </ol>
-  </div>
-  <div class="tool-info-panel">
-    <h2>Common use cases</h2>
-    <ul>
-      <li>Planning ahead for an upcoming date or milestone.</li>
-      <li>Working out timing for a trip, event or project.</li>
-      <li>Comparing a couple of options before deciding.</li>
-      <li>Getting a quick answer without digging out a spreadsheet.</li>
-    </ul>
-  </div>
-</section>
-<div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/sleep-cycle-calculator" class="related-card">😴 Sleep Cycle</a></div></div>
+<section class="tool-info-section" aria-label="Tool information" data-adg-unique-info="true"><div class="tool-info-panel"><h2>How to use this calculator</h2><p>Enter daily hours for phone, TV, computer and tablet. The tool adds the hours and projects the same daily pattern across a week; it does not save a daily log.</p></div><div class="tool-info-panel"><h2>When this is useful</h2><ul><li>Adding together screen time that is recorded on several devices.</li><li>Comparing weekday and weekend habits.</li></ul></div><div class="tool-info-panel"><h2>What the result leaves out</h2><p>Not all screen use has the same purpose; work, study, social contact and passive entertainment can have different impacts.</p></div></section>
+<section class="static-content-section container" data-adg-source-depth="true"><h2>Example: add device hours without double-counting</h2><p>Enter 2 phone hours, 1 TV hour, 6 computer hours and 0 tablet hours. The total is 9 device-hours a day, projected to 63 a week. The screen’s category split treats all computer time as work/productive and the other devices as recreational; that is a fixed simplification, not a judgement about how you use them. Watching TV while using a phone counts twice, so this is not necessarily 9 distinct hours of elapsed time. The page does not save a daily log.</p></section><div class="related-section"><h2>Related Tools</h2><div class="related-grid"><a href="/sleep-cycle-calculator" class="related-card">😴 Sleep Cycle</a></div></div>
 
 <div class="faq-section">
   <h2>About the Screen Time Calculator</h2>
