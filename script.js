@@ -93,8 +93,8 @@ function renderNav() {
           <li><a href="/#eco">Eco</a></li>
           <li><a href="/converters/">Converters</a></li>
         </ul>
-        <a href="https://www.mycalendartools.net" class="nav-sister-pill" target="_blank" rel="noopener">📅 MyCalendarTools</a>
-        <a href="https://www.wheelnamepicker.com.au" class="nav-sister-pill" target="_blank" rel="noopener">🎡 WheelPicker</a>
+        <a href="https://mycalendartools.net" class="nav-sister-pill" target="_blank" rel="noopener">📅 MyCalendarTools</a>
+        <a href="https://wheelnamepicker.com.au" class="nav-sister-pill" target="_blank" rel="noopener">🎡 WheelPicker</a>
         <button class="nav-hamburger" id="hamburger" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -109,7 +109,7 @@ function renderNav() {
       <a href="/#eco">🌱 Eco</a>
       <a href="/converters/">🔄 Converters</a>
       <a href="/about">About</a>
-      <a href="https://www.mycalendartools.net" target="_blank" rel="noopener">📅 MyCalendarTools</a>
+      <a href="https://mycalendartools.net" target="_blank" rel="noopener">📅 MyCalendarTools</a>
     </div>`;
   initSearch('navSearch', 'navDropdown');
   initHamburger();
@@ -170,13 +170,13 @@ function renderFooter() {
               <li><a href="/cookies">Cookie Policy</a></li>
               <li><button type="button" onclick="window.reopenCookiePreferences && window.reopenCookiePreferences()" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline">Cookie Settings</button></li>
               <li><a href="/sitemap">Sitemap</a></li>
-              <li><a href="https://www.mycalendartools.net" target="_blank" rel="noopener">📅 MyCalendarTools</a></li>
+              <li><a href="https://mycalendartools.net" target="_blank" rel="noopener">📅 MyCalendarTools</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <p>© 2026 MyCalcTools · Part of the <strong>Ascension Digital Group</strong></p>
-          <p><a href="https://www.mycalendartools.net" target="_blank" rel="noopener" style="color:var(--dim)">Sister site: mycalendartools.net</a></p>
+          <p><a href="https://mycalendartools.net" target="_blank" rel="noopener" style="color:var(--dim)">Sister site: mycalendartools.net</a></p>
         </div>
       </div>
     </footer>`;
@@ -196,8 +196,8 @@ function renderGroupFooter() {
       <p class="rs-footer-tagline">Elevating Your Digital Future</p>
       <div class="rs-footer-links">
         <a href="/" title="MyCalcTools"><img src="/assets/perf/mycalctools-logo.webp" alt="MyCalcTools" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
-        <a href="https://www.mycalendartools.net" target="_blank" rel="noopener" title="MyCalendarTools"><img src="/assets/perf/mycalendartools-logo.webp" alt="MyCalendarTools" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
-        <a href="https://www.wheelnamepicker.com.au" target="_blank" rel="noopener" title="WheelNamePicker"><img src="/assets/perf/wheelnamepicker-logo.webp" alt="WheelNamePicker" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
+        <a href="https://mycalendartools.net" target="_blank" rel="noopener" title="MyCalendarTools"><img src="/assets/perf/mycalendartools-logo.webp" alt="MyCalendarTools" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
+        <a href="https://wheelnamepicker.com.au" target="_blank" rel="noopener" title="WheelNamePicker"><img src="/assets/perf/wheelnamepicker-logo.webp" alt="WheelNamePicker" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
         <a href="https://zyia-creations.printify.me/" target="_blank" rel="noopener" title="Zyia Creations"><img src="/assets/perf/zyia-creations.webp" alt="Zyia Creations" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
         <a href="https://zyiacreations.etsy.com" target="_blank" rel="noopener" title="ADG Downloads"><img src="/assets/perf/adg-downloads.webp" alt="ADG Downloads" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
         <a href="https://www.facebook.com/share/18Ma3KsJTo/" target="_blank" rel="noopener" title="Feed the Feed"><img src="/assets/perf/feed-the-feed.webp" alt="Feed the Feed" class="rs-footer-brand-icon" loading="lazy" decoding="async" width="52" height="52"></a>
