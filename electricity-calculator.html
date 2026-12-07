@@ -23,12 +23,12 @@
 </div>
 <div class="tool-layout">
 <div class="calc-card">
-<div class="field"><label for="elW">Appliance Wattage (W)</label><input type="number" id="elW" placeholder="1200"></div>
-  <div class="field"><label for="elH">Hours per Day</label><input type="number" id="elH" placeholder="3" step="0.5"></div>
-  <div class="field"><label for="elD">Days per Week</label><input type="number" id="elD" placeholder="7" min="1" max="7"></div>
-  <div class="field"><label for="elR">Rate (c/kWh) — AU average ~30c</label><input type="number" id="elR" placeholder="30" step="0.1"></div>
+<div class="field"><label for="elW">Appliance Wattage (W)</label><input type="number" id="elW" placeholder="1200" min="0" step="any"></div>
+  <div class="field"><label for="elH">Hours per Day</label><input type="number" id="elH" placeholder="3" min="0" max="24" step="any"></div>
+  <div class="field"><label for="elD">Days per Week</label><input type="number" id="elD" placeholder="7" min="0" max="7" step="any"></div>
+  <div class="field"><label for="elR">Rate (c/kWh) — example: 30c</label><input type="number" id="elR" placeholder="30" min="0" step="any"></div>
   <button class="btn-calc" onclick="calcElec()">Calculate Cost</button>
-<div class="result-box finance" id="elRes">
+<div class="result-box finance" id="elRes" aria-live="polite">
     <div class="result-value finance" id="elResVal"></div>
     <div class="result-label" id="elResLbl"></div>
     <div class="result-grid" id="elResGrid"></div>
@@ -64,16 +64,26 @@
 </div>
 </div></div>
 <script>function calcElec(){
-    var w=parseFloat(document.getElementById('elW').value)||0;
-    var h=parseFloat(document.getElementById('elH').value)||0;
-    var d=document.getElementById('elD').value.trim()===''?7:Number(document.getElementById('elD').value);
-    var r=document.getElementById('elR').value.trim()===''?30:Number(document.getElementById('elR').value);
+    var read = (id, fallback) => {
+      var value = document.getElementById(id).value.trim();
+      return value === '' ? fallback : Number(value);
+    };
+    var w = read('elW', NaN);
+    var h = read('elH', NaN);
+    var d = read('elD', 7);
+    var r = read('elR', 30);
+    document.getElementById('elRes').className='result-box finance visible';
+    if (![w, h, d, r].every(Number.isFinite) || w < 0 || h < 0 || h > 24 || d < 0 || d > 7 || r < 0) {
+      document.getElementById('elResVal').textContent='Check your inputs';
+      document.getElementById('elResLbl').textContent='Enter non-negative wattage and tariff, 0–24 hours per day and 0–7 days per week.';
+      document.getElementById('elResGrid').innerHTML='';
+      return;
+    }
     var kwhDay=w/1000*h*(d/7);
     var cDay=kwhDay*r/100;
     var cWeek=kwhDay*7*r/100;
     var cMonth=cWeek*52/12;
     var cYear=cWeek*52;
-    document.getElementById('elRes').className='result-box finance visible';
     document.getElementById('elResVal').textContent='$'+cDay.toFixed(2);
     document.getElementById('elResLbl').textContent='per day';
     document.getElementById('elResGrid').innerHTML=
