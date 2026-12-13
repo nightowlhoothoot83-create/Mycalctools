@@ -16,6 +16,14 @@ const wordCount=s=>(stripVisible(s).match(/\b[A-Za-z0-9][A-Za-z0-9'’\-]*\b/g)|
 const generic=/Enter the dates, amounts or details the calculator asks for|Pick the option that matches your specific situation|Planning ahead for an upcoming date or milestone|Working out timing for a trip, event or project|Comparing a couple of options before deciding|household planning, school or work tasks|The .*? page explains what the tool or support page provides|Enter the dates, numbers or options requested by the form on this page|Choose any unit, country, time period or setting that applies to your situation/i;
 for(const file of files){
   const s=fs.readFileSync(file,'utf8');
+  // Pages uses the root error document to disable its SPA fallback.
+  if (file === '404.html') {
+    if (!s.includes('<meta name="robots" content="noindex">') ||
+        !s.includes('<a href="/">') || /<script|rel="canonical"/i.test(s)) {
+      fail.push('404.html: expected a static noindex error page with a home link');
+    }
+    continue;
+  }
   if(/href=["'][^"']*\.html/i.test(s))fail.push(`${file}: internal .html link`);
   if(/75\+ lenders|INSERT BROKER LEAD FORM LINK|Get a Free Finance/i.test(s))fail.push(`${file}: unfinished finance promotion`);
   if(/<script\b[^>]*src=["'][^"']*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/i.test(s))fail.push(`${file}: AdSense loads before consent`);

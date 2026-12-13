@@ -72,14 +72,14 @@
     var ids=['colRent','colGroc','colTrans','colUtil','colIns','colSubs','colDine','colHlt'];
     var total=0;ids.forEach(function(id){total+=(parseFloat(document.getElementById(id).value)||0);});
     var surplus=inc-total;
-    var rentRatio=(parseFloat(document.getElementById('colRent').value)||0)/inc*100;
+    var rentRatio=inc>0?(parseFloat(document.getElementById('colRent').value)||0)/inc*100:null;
     document.getElementById('colR').className='result-box finance visible';
     document.getElementById('colRVal').textContent=(surplus>=0?'$'+fmt(surplus):'-$'+fmt(Math.abs(surplus)));
     document.getElementById('colRLbl').textContent=surplus>=0?'weekly surplus':'⚠ weekly deficit';
     document.getElementById('colRGrid').innerHTML=
       '<div class="result-item"><div class="result-item-label">Total Expenses</div><div class="result-item-value">$'+fmt(total)+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Weekly Income</div><div class="result-item-value">$'+fmt(inc)+'</div></div>'+
-      '<div class="result-item"><div class="result-item-label">Rent % of Income</div><div class="result-item-value" style="color:'+(rentRatio>30?'var(--lifestyle)':'var(--health)')+'">'+rentRatio.toFixed(0)+'%</div></div>'+
+      '<div class="result-item"><div class="result-item-label">Rent % of Income</div><div class="result-item-value" style="color:'+(rentRatio>30?'var(--lifestyle)':'var(--health)')+'">'+(rentRatio===null?'N/A':rentRatio.toFixed(0)+'%')+'</div></div>'+
       '<div class="result-item"><div class="result-item-label">Monthly Surplus</div><div class="result-item-value">$'+fmt(surplus*52/12)+'</div></div>';
   }</script>
 <footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
