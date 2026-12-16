@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en-AU"><head>
 <script src="/cookie-consent.js"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mortgage Calculator — Repayments, LVR & Offset | MyCalcTools</title>
@@ -86,14 +86,36 @@ function calcMort(){
 }
 </script>
 
-<div id="site-footer"></div><div id="group-footer"></div>
 
 <section class="static-content-section container" data-adg-source-depth="true">
+<h2>The formula behind the repayment</h2>
+<p>For a standard principal-and-interest loan with monthly repayments, the calculator uses the usual amortisation formula:</p>
+<p style="font-size:1.05rem;color:var(--text)"><strong>Monthly repayment = P × r ÷ (1 − (1 + r)<sup>−n</sup>)</strong></p>
+<ul>
+<li><strong>P</strong> is the amount borrowed (the principal), not the property price.</li>
+<li><strong>r</strong> is the monthly interest rate: the annual rate divided by 12.</li>
+<li><strong>n</strong> is the number of monthly repayments: years × 12.</li>
+</ul>
+<h2>Worked example: Maree and Tom, looking near Laidley</h2>
+<p>Maree and Tom are eyeing a $750,000 place and have a $150,000 deposit, so they would borrow <strong>$600,000</strong> — an 80% LVR ($600,000 ÷ $750,000). At 6.2% a year over 30 years:</p>
+<ul>
+<li>Monthly rate r = 6.2% ÷ 12 = 0.5167% a month (0.0051667 as a decimal).</li>
+<li>Number of repayments n = 30 × 12 = 360.</li>
+<li>Repayment = $600,000 × 0.0051667 ÷ (1 − (1.0051667)<sup>−360</sup>) = <strong>$3,674.81 a month</strong>.</li>
+<li>Over the full term that is $3,674.81 × 360 = $1,322,932.99 paid, of which $722,932.99 is interest.</li>
+<li>In the very first month, interest is $600,000 × 0.0051667 = $3,100.00, so only $574.81 of that first repayment comes off the loan itself. That balance shifts slowly in your favour as the amount owing drops.</li>
+</ul>
+<figure style="margin:24px 0"><svg viewBox="0 0 720 240" role="img" aria-labelledby="mort-svg-title mort-svg-desc" style="display:block;width:100%;height:auto;border-radius:16px;background:#10101c"><title id="mort-svg-title">First monthly repayment split on a $600,000 loan at 6.2 percent</title><desc id="mort-svg-desc">Bar showing the first $3,674.81 repayment split into $3,100.00 interest and $574.81 principal.</desc><text x="36" y="42" fill="#EEEAF8" font-family="sans-serif" font-size="20" font-weight="700">First repayment: where the money goes</text><rect x="36" y="78" width="547" height="54" rx="10" fill="#8b5cf6"/><rect x="583" y="78" width="101" height="54" rx="10" fill="#06d6ff"/><text x="56" y="111" fill="#ffffff" font-family="sans-serif" font-size="17">Interest $3,100.00</text><text x="590" y="111" fill="#06121c" font-family="sans-serif" font-size="14" font-weight="700">$574.81</text><text x="36" y="168" fill="#A0A0C0" font-family="sans-serif" font-size="15">Principal starts small, then grows as the balance falls.</text><text x="36" y="196" fill="#A0A0C0" font-family="sans-serif" font-size="15">$600,000 loan &middot; 6.2% p.a. &middot; 30 years &middot; $3,674.81 a month</text></svg><figcaption style="margin-top:10px;color:#8b93b0;font-size:0.9rem">Diagram by Emma James. Interest is worked out on the balance owing, so the early repayments are interest-heavy.</figcaption></figure>
+<p>That $3,674.81 is the monthly figure. The same annual total spread fortnightly is about $1,696.07 a fortnight ($3,674.81 × 12 ÷ 26) — handy if pay day is fortnightly, though your lender's actual fortnightly amount and interest method can differ slightly. And if their rate were 7.2% instead of 6.2%, the same loan would cost $4,072.73 a month, about $397.92 more. That is why it is worth running your own numbers a percent higher before you fall in love with a house.</p>
+<p>Want the plain-English version of reading a result like this, including what an offset account does to it? Read <a href="/guides/reading-your-mortgage-result">Reading your mortgage calculator result</a>.</p>
 <h2>What changes a mortgage repayment</h2>
 <p>The repayment estimate is driven by the amount borrowed, interest rate, repayment frequency and loan term. Extending the term usually lowers each scheduled repayment but can increase total interest, while a larger deposit reduces the amount financed. Small rate changes can have a large effect over a long mortgage.</p>
 <h2>Costs this calculator does not know</h2>
 <p>A real home loan can also involve application or package fees, lenders mortgage insurance, offset balances, redraw, changing variable rates and different interest-calculation conventions. Stamp duty and other property-purchase costs are separate from the loan repayment itself. Use this tool to compare scenarios on the same assumptions, then confirm a product's actual repayment schedule and fees with the lender before making a borrowing decision.</p>
+<p style="font-size:0.85rem;color:var(--dim)">Worked example checked by Emma James, 15 December 2026. General information only, not financial advice.</p>
 </section>
+<div id="site-footer"></div><div id="group-footer"></div>
+
 <footer id="static-policy-footer" style="background:#050914;border-top:1px solid rgba(0,229,255,0.08);padding:24px;text-align:center;font-size:0.8rem;color:#8b93b0">
   <nav aria-label="Policy links">
     <a href="/privacy" style="color:#8b93b0;margin:0 10px;text-decoration:underline">Privacy Policy</a>
