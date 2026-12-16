@@ -417,7 +417,7 @@ export default{async fetch(request,env){
  const host=u.hostname.toLowerCase();
  const isPreview=host==="mycalctools.pages.dev"||host.endsWith(".mycalctools.pages.dev");
  if(!isPreview&&(u.protocol!=="https:"||host!=="mycalctools.net")){const t=new URL(u.href);t.protocol="https:";t.hostname="mycalctools.net";t.port="";return Response.redirect(t.href,301)}
- const aliases={"/privacy-policy":"/privacy","/privacy-policy/":"/privacy","/terms-of-use":"/terms","/terms-of-use/":"/terms"};
+ const aliases={"/privacy-policy":"/privacy","/privacy-policy/":"/privacy","/terms-of-use":"/terms","/terms-of-use/":"/terms","/converters/length":"/converters/length-converter","/converters/weight":"/converters/weight-converter","/converters/volume":"/converters/volume-converter","/converters/temperature":"/converters/temperature-converter","/converters/speed":"/converters/speed-converter"};
  if(aliases[u.pathname]){const t=new URL(u.href);t.pathname=aliases[u.pathname];return Response.redirect(t.href,301)}
  const p=cleanPath(u.pathname);if(p!==u.pathname){const t=new URL(u.href);t.pathname=p;return Response.redirect(t.href,301)}
  const r=await getAsset(request,env,p,isPreview?host:"mycalctools.net"),ct=r.headers.get("content-type")||"";
