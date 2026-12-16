@@ -60,3 +60,13 @@ http://mycalctools.pages.dev/* https://mycalctools.net/:splat 301!
 /terms.html /terms 301!
 /tip-calculator.html /tip-calculator 301!
 /water-intake-calculator.html /water-intake-calculator 301!
+
+/converters/length /converters/length-converter 301!
+/converters/weight /converters/weight-converter 301!
+/converters/volume /converters/volume-converter 301!
+/converters/temperature /converters/temperature-converter 301!
+/converters/speed /converters/speed-converter 301!
+/guides/index.html /guides/ 301!
+/guides/reading-your-mortgage-result.html /guides/reading-your-mortgage-result 301!
+/guides/bmi-limits-in-real-life.html /guides/bmi-limits-in-real-life 301!
+/guides/australian-tax-estimate-traps.html /guides/australian-tax-estimate-traps 301!

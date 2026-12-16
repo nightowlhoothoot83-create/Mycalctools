@@ -92,6 +92,7 @@ function renderNav() {
           <li><a href="/#business">Business</a></li>
           <li><a href="/#eco">Eco</a></li>
           <li><a href="/converters/">Converters</a></li>
+          <li><a href="/guides/">Guides</a></li>
         </ul>
         <a href="https://mycalendartools.net" class="nav-sister-pill" target="_blank" rel="noopener">📅 MyCalendarTools</a>
         <a href="https://wheelnamepicker.com.au" class="nav-sister-pill" target="_blank" rel="noopener">🎡 WheelPicker</a>
@@ -108,6 +109,7 @@ function renderNav() {
       <a href="/#business">📊 Business</a>
       <a href="/#eco">🌱 Eco</a>
       <a href="/converters/">🔄 Converters</a>
+      <a href="/guides/">📖 Guides</a>
       <a href="/about">About</a>
       <a href="https://mycalendartools.net" target="_blank" rel="noopener">📅 MyCalendarTools</a>
     </div>`;
